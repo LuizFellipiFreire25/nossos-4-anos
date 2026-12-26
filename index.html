@@ -13,8 +13,7 @@
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tone.js para trilha sonora sintetizada no navegador (Pagodinho Romântico + Modo Estrelado) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Trilha sonora local via arquivo musica.mp3 (Poesia Acústica) na pasta raiz -->
 
     <!-- Configuração do tema Cosmos Romântico (Noite Estrelada + Ouro Rosê + Nebulosa) -->
     <script>
@@ -69,6 +68,9 @@
     </script>
 </head>
 <body class="bg-cosmos text-starlight font-sans antialiased selection:bg-roseNebula/30 selection:text-goldSoft overflow-x-hidden">
+
+    <!-- ==================== ÁUDIO LOCAL (musica.mp3 — POESIA ACÚSTICA) ==================== -->
+    <audio id="bg-music" src="musica.mp3" loop preload="auto"></audio>
 
     <!-- ==================== CANVAS INTERATIVO DO UNIVERSO (ESTRELAS + ESTRELAS CADENTES) ==================== -->
     <canvas id="cosmos-canvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full"></canvas>
@@ -141,17 +143,19 @@
                 <a href="#constelacao" class="hover:text-gold transition-colors">Por que você</a>
                 <a href="#galeria" class="hover:text-gold transition-colors">Memórias</a>
                 <a href="#quiz" class="hover:text-gold transition-colors">Quiz</a>
+                <a href="#jogo" class="text-roseNebula hover:text-gold transition-colors font-semibold">Jogo ✨</a>
                 <a href="#carta" class="hover:text-gold transition-colors">Carta</a>
             </nav>
 
-            <!-- Controles de Som (Pagodinho Romântico / Noite Estrelada) -->
+            <!-- Aba do Jogo + Controle da Música (Poesia Acústica) -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="music-mode-btn" type="button" title="Alternar estilo da trilha sonora" class="px-2.5 sm:px-3 py-2 rounded-full bg-nebulaLight/90 border border-white/10 hover:border-gold/40 text-[11px] sm:text-xs text-stardust hover:text-goldSoft transition-all active:scale-95 cursor-pointer">
-                    <span id="music-mode-label">🎸 Pagodin</span>
-                </button>
-                <button id="music-toggle-btn" type="button" aria-label="Tocar ou pausar música" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-gold/20 border border-gold/45 hover:bg-gold/30 text-goldSoft text-[11px] sm:text-xs font-medium transition-all active:scale-95 cursor-pointer">
+                <a href="#jogo" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-roseDeep/30 border border-roseNebula/45 hover:bg-roseDeep/50 text-[11px] sm:text-xs text-starlight font-medium transition-all active:scale-95">
+                    <span>🪐</span>
+                    <span>Jogo</span>
+                </a>
+                <button id="music-toggle-btn" type="button" aria-label="Tocar ou pausar Poesia Acústica" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-gold/20 border border-gold/45 hover:bg-gold/30 text-goldSoft text-[11px] sm:text-xs font-medium transition-all active:scale-95 cursor-pointer">
                     <span id="music-state-icon">▶</span>
-                    <span id="music-state-text" class="hidden sm:inline">Tocar</span>
+                    <span id="music-state-text" class="hidden sm:inline">Poesia Acústica</span>
                 </button>
             </div>
         </div>
@@ -609,6 +613,84 @@
             </div>
         </section>
 
+        <!-- ==================== 6.5. JOGO ROMÂNTICO DE FÍSICA: ÓRBITA DE NÓS DOIS ==================== -->
+        <section id="jogo" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-cosmosDeep/60">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8 sm:mb-10">
+                    <p class="font-mono text-xs uppercase tracking-[0.26em] text-gold mb-2">Mini-Game de Gravidade Realista</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-starlight mb-3">
+                        Órbita de Nós Dois 🪐❤️
+                    </h2>
+                    <p class="text-sm sm:text-base text-stardust max-w-2xl mx-auto">
+                        Feito especialmente para uma futura Físíca da UNIFEI: arraste na tela para puxar o estilingue gravitacional, use a curvatura dos planetas e leve a estrela do <span class="text-goldSoft font-medium">Luiz</span> até a <span class="text-roseNebula font-medium">Pitiú</span>!
+                    </p>
+                </div>
+
+                <!-- Seletor das 4 Fases (4 Anos) -->
+                <div id="orbit-level-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                    <!-- Gerado dinamicamente via JS -->
+                </div>
+
+                <!-- Moldura Principal do Jogo -->
+                <div class="rounded-3xl bg-nebula/85 border border-gold/30 p-3 sm:p-5 shadow-2xl">
+                    <!-- Barra de Status da Fase -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-3 mb-3 border-b border-white/10 text-xs">
+                        <div>
+                            <p id="orbit-level-title" class="font-serif text-lg sm:text-xl font-semibold text-starlight leading-tight">Fase 1 • Baile de Formatura</p>
+                            <p id="orbit-level-desc" class="text-[11px] sm:text-xs text-stardust/85">Use a gravidade do planeta para curvar a trajetória até a Pitiú.</p>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                            <span id="orbit-memory-badge" class="px-2.5 py-1 rounded-full bg-cosmos/80 border border-white/15 text-stardust">★ Memória: 0/1</span>
+                            <span id="orbit-attempts-badge" class="px-2.5 py-1 rounded-full bg-cosmos/80 border border-white/15 text-goldSoft">Lançamentos: 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Palco Responsivo do Canvas -->
+                    <div id="orbit-canvas-wrap" class="relative w-full aspect-[640/500] rounded-2xl overflow-hidden bg-cosmosDeep border border-white/10 touch-none select-none cursor-crosshair">
+                        <canvas id="orbit-game-canvas" class="block w-full h-full"></canvas>
+
+                        <!-- Instrução discreta sobre o canvas antes do primeiro lançamento -->
+                        <div id="orbit-aim-tip" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-cosmos/80 backdrop-blur-md border border-gold/30 text-[11px] sm:text-xs text-goldSoft whitespace-nowrap">
+                            👆 Arraste para trás na tela para mirar e solte para lançar
+                        </div>
+
+                        <!-- Overlay de Vitória da Fase / Final -->
+                        <div id="orbit-win-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-cosmosDeep/85 backdrop-blur-md p-4">
+                            <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-nebula to-cosmos border border-gold/40 p-6 sm:p-7 text-center shadow-2xl">
+                                <div id="orbit-win-icon" class="text-4xl mb-2">✨💖✨</div>
+                                <p id="orbit-win-tag" class="font-mono text-[11px] uppercase tracking-widest text-gold mb-1">Órbita Concluída!</p>
+                                <h3 id="orbit-win-title" class="font-serif text-2xl sm:text-3xl font-semibold text-starlight mb-2">Encontro Confirmado!</h3>
+                                <p id="orbit-win-msg" class="text-xs sm:text-sm text-stardust leading-relaxed mb-5"></p>
+                                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                                    <button id="orbit-next-level-btn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-roseDeep via-roseNebula to-gold text-cosmosDeep font-semibold text-xs sm:text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                                        Próxima fase →
+                                    </button>
+                                    <button id="orbit-replay-level-btn" type="button" class="px-5 py-3 rounded-full bg-nebulaLight border border-white/15 text-starlight text-xs sm:text-sm hover:border-gold/40 active:scale-95 transition-all cursor-pointer">
+                                        Jogar de novo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Controle fora do Canvas -->
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5 px-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="orbit-reset-btn" type="button" class="px-4 py-2.5 rounded-full bg-nebulaLight border border-white/15 hover:border-gold/45 text-starlight text-xs sm:text-sm font-medium active:scale-95 transition-all cursor-pointer">
+                                ↺ Relançar
+                            </button>
+                            <button id="orbit-hint-btn" type="button" class="px-4 py-2.5 rounded-full bg-gold/15 border border-gold/40 hover:bg-gold/25 text-goldSoft text-xs sm:text-sm font-medium active:scale-95 transition-all cursor-pointer">
+                                💡 Mostrar mira sugerida
+                            </button>
+                        </div>
+                        <p class="font-mono text-[11px] text-stardust/75">
+                            F = G·(m₁·m₂)/r² • <span id="orbit-progress-label" class="text-roseNebula">0/4 fases concluídas</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ==================== 7. CARTA ABERTA DE 4 ANOS ==================== -->
         <section id="carta" class="py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-3xl mx-auto">
@@ -908,329 +990,256 @@
                 quizAnswered: false,
                 letterOpen: false,
                 musicPlaying: false,
-                musicMode: 'pagodin', // 'pagodin' ou 'cosmos'
                 lightboxList: [],
                 lightboxIndex: 0
             };
 
             /* ==================================================================
-             * 2. CARREGADOR INTELIGENTE DE FOTOS (EXTENSÕES + FALLBACK ELEGANTE)
+             * 2. CARREGAMENTO INTELIGENTE DAS FOTOS (PASTA fotos/)
              * ================================================================== */
             const EXTENSIONS = ['.jpeg', '.jpg', '.png', '.JPG', '.JPEG', '.webp'];
             const resolvedSrcCache = new Map();
+            let preferredExt = null;
 
-            function attachSmartImage(imgEl, baseName, fallbackLabel) {
+            function showImageFallback(imgEl, label) {
+                try {
+                    const parent = imgEl.parentElement;
+                    if (!parent) return;
+                    imgEl.classList.add('hidden');
+
+                    if (parent.querySelector('.js-img-fallback')) return;
+
+                    const fallback = document.createElement('div');
+                    fallback.className = 'js-img-fallback w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-nebula via-cosmos to-roseDeep/30 text-goldSoft';
+                    fallback.innerHTML = `
+                        <svg class="w-8 h-8 mb-2 text-roseNebula opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="font-serif text-sm sm:text-base font-semibold leading-snug"></span>
+                    `;
+                    fallback.querySelector('span').textContent = label || 'Nossa memória ✨';
+                    parent.appendChild(fallback);
+                } catch (err) {
+                    console.error('Erro ao exibir fallback da imagem:', err);
+                }
+            }
+
+            function attachSmartImage(imgEl, baseName, label) {
                 if (!imgEl || !baseName) return;
 
-                // Se já resolvemos esta foto antes, aplica direto
                 if (resolvedSrcCache.has(baseName)) {
                     const cached = resolvedSrcCache.get(baseName);
                     if (cached) {
                         imgEl.src = cached;
-                        imgEl.classList.remove('hidden');
-                        return;
+                    } else {
+                        showImageFallback(imgEl, label);
                     }
+                    return;
                 }
 
                 const encoded = encodeURIComponent(baseName);
+                const orderedExts = preferredExt
+                    ? [preferredExt, ...EXTENSIONS.filter(ext => ext !== preferredExt)]
+                    : [...EXTENSIONS];
+
                 let attempt = 0;
 
-                function tryNext() {
-                    if (attempt >= EXTENSIONS.length) {
+                const tryNextExt = () => {
+                    if (attempt >= orderedExts.length) {
                         resolvedSrcCache.set(baseName, null);
-                        showImageFallback(imgEl, fallbackLabel || baseName);
+                        showImageFallback(imgEl, label);
                         return;
                     }
-                    const candidate = `fotos/${encoded}${EXTENSIONS[attempt]}`;
-                    attempt += 1;
-                    imgEl.src = candidate;
-                }
+                    const ext = orderedExts[attempt++];
+                    imgEl.dataset.tryingExt = ext;
+                    imgEl.src = `fotos/${encoded}${ext}`;
+                };
 
-                imgEl.onload = function () {
+                imgEl.onload = () => {
                     resolvedSrcCache.set(baseName, imgEl.src);
-                    const fb = imgEl.parentElement && imgEl.parentElement.querySelector('.js-img-fallback');
-                    if (fb) fb.remove();
-                    imgEl.classList.remove('hidden');
+                    if (!preferredExt && imgEl.dataset.tryingExt) {
+                        preferredExt = imgEl.dataset.tryingExt;
+                    }
                 };
 
-                imgEl.onerror = function () {
-                    tryNext();
-                };
-
-                tryNext();
-            }
-
-            // Fallback visual em DOM/Tailwind (zero base64, zero ícone quebrado)
-            function showImageFallback(imgEl, label) {
-                imgEl.classList.add('hidden');
-                const parent = imgEl.parentElement;
-                if (!parent || parent.querySelector('.js-img-fallback')) return;
-
-                const fb = document.createElement('div');
-                fb.className = 'js-img-fallback w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-nebula via-nebulaLight to-roseDeep/30 text-starlight';
-                fb.innerHTML = `
-                    <span class="text-2xl mb-2 text-gold">✦</span>
-                    <span class="font-serif text-base sm:text-lg text-goldSoft leading-tight">${label}</span>
-                    <span class="font-mono text-[10px] text-stardust/70 mt-1.5">fotos/${imgEl.dataset.photoBase || ''}.jpeg</span>
-                `;
-                parent.appendChild(fb);
+                imgEl.onerror = tryNextExt;
+                tryNextExt();
             }
 
             /* ==================================================================
-             * 3. CANVAS DE ESTRELAS E ESTRELAS CADENTES (RESPONSIVO)
+             * 3. CANVAS DO UNIVERSO (ESTRELAS CINTILANTES + ESTRELAS CADENTES)
              * ================================================================== */
             function initCosmosCanvas() {
-                const canvas = document.getElementById('cosmos-canvas');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return;
+                try {
+                    const canvas = document.getElementById('cosmos-canvas');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
 
-                let width = 0;
-                let height = 0;
-                let stars = [];
-                let shootingStars = [];
+                    let width = 0;
+                    let height = 0;
+                    let stars = [];
+                    let shootingStars = [];
+                    let tick = 0;
 
-                function resizeCanvas() {
-                    width = window.innerWidth;
-                    height = window.innerHeight;
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    canvas.width = Math.floor(width * dpr);
-                    canvas.height = Math.floor(height * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                    // Recria estrelas proporcionalmente à tela
-                    const count = Math.min(160, Math.max(65, Math.floor((width * height) / 11000)));
-                    stars = Array.from({ length: count }, () => ({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: Math.random() * 1.6 + 0.4,
-                        alpha: Math.random() * 0.7 + 0.2,
-                        speed: Math.random() * 0.015 + 0.005,
-                        phase: Math.random() * Math.PI * 2,
-                        tint: Math.random() > 0.78 ? '#E9C478' : (Math.random() > 0.85 ? '#E89AB0' : '#F7F3EA')
-                    }));
-                }
-
-                function spawnShootingStar() {
-                    shootingStars.push({
-                        x: Math.random() * width * 0.85,
-                        y: Math.random() * height * 0.4,
-                        vx: 6 + Math.random() * 4,
-                        vy: 2.5 + Math.random() * 2.5,
-                        life: 1,
-                        length: 70 + Math.random() * 60
-                    });
-                }
-
-                let tick = 0;
-                function animate() {
-                    tick += 1;
-                    ctx.clearRect(0, 0, width, height);
-
-                    // Estrelas cintilantes
-                    for (let i = 0; i < stars.length; i++) {
-                        const s = stars[i];
-                        const twinkle = 0.45 + 0.55 * Math.sin(tick * s.speed + s.phase);
-                        ctx.globalAlpha = s.alpha * twinkle;
-                        ctx.fillStyle = s.tint;
-                        ctx.beginPath();
-                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                        ctx.fill();
+                    function createStars() {
+                        const count = Math.min(180, Math.max(70, Math.floor((width * height) / 9500)));
+                        const palette = ['#F7F3EA', '#F5DFB0', '#E89AB0', '#C4C9DC'];
+                        stars = Array.from({ length: count }, () => ({
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            r: Math.random() * 1.5 + 0.35,
+                            alpha: Math.random() * 0.6 + 0.2,
+                            speed: Math.random() * 0.025 + 0.008,
+                            phase: Math.random() * Math.PI * 2,
+                            color: palette[Math.floor(Math.random() * palette.length)]
+                        }));
                     }
 
-                    // Estrela cadente ocasional
-                    if (tick % 240 === 0 && Math.random() > 0.25) {
-                        spawnShootingStar();
+                    function resizeCosmos() {
+                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        width = window.innerWidth;
+                        height = window.innerHeight;
+                        canvas.width = Math.floor(width * dpr);
+                        canvas.height = Math.floor(height * dpr);
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        createStars();
                     }
 
-                    for (let i = shootingStars.length - 1; i >= 0; i--) {
-                        const st = shootingStars[i];
-                        st.x += st.vx;
-                        st.y += st.vy;
-                        st.life -= 0.022;
+                    function spawnShootingStar() {
+                        shootingStars.push({
+                            x: Math.random() * width * 0.8 + width * 0.1,
+                            y: Math.random() * height * 0.35,
+                            len: 60 + Math.random() * 75,
+                            vx: 6 + Math.random() * 4,
+                            vy: 2.5 + Math.random() * 2.5,
+                            life: 1
+                        });
+                    }
 
-                        if (st.life <= 0) {
-                            shootingStars.splice(i, 1);
-                            continue;
+                    function renderCosmos() {
+                        tick += 1;
+                        ctx.clearRect(0, 0, width, height);
+
+                        // Desenha estrelas fixas cintilando suavemente
+                        for (let i = 0; i < stars.length; i++) {
+                            const s = stars[i];
+                            const twinkle = s.alpha * (0.45 + 0.55 * Math.sin(tick * s.speed + s.phase));
+                            ctx.globalAlpha = twinkle;
+                            ctx.fillStyle = s.color;
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                            ctx.fill();
                         }
 
-                        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.length, st.y - st.length * 0.42);
-                        grad.addColorStop(0, `rgba(245, 223, 176, ${st.life})`);
-                        grad.addColorStop(1, 'rgba(245, 223, 176, 0)');
+                        // Ocasionalmente cria uma estrela cadente
+                        if (Math.random() < 0.004 && shootingStars.length < 2) {
+                            spawnShootingStar();
+                        }
+
+                        // Desenha estrelas cadentes
+                        for (let i = shootingStars.length - 1; i >= 0; i--) {
+                            const st = shootingStars[i];
+                            const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.42);
+                            grad.addColorStop(0, `rgba(245, 223, 176, ${st.life})`);
+                            grad.addColorStop(1, 'rgba(245, 223, 176, 0)');
+
+                            ctx.globalAlpha = 1;
+                            ctx.strokeStyle = grad;
+                            ctx.lineWidth = 1.6;
+                            ctx.beginPath();
+                            ctx.moveTo(st.x, st.y);
+                            ctx.lineTo(st.x - st.len, st.y - st.len * 0.42);
+                            ctx.stroke();
+
+                            st.x += st.vx;
+                            st.y += st.vy;
+                            st.life -= 0.022;
+
+                            if (st.life <= 0 || st.x > width + 100 || st.y > height + 100) {
+                                shootingStars.splice(i, 1);
+                            }
+                        }
 
                         ctx.globalAlpha = 1;
-                        ctx.strokeStyle = grad;
-                        ctx.lineWidth = 1.6;
-                        ctx.beginPath();
-                        ctx.moveTo(st.x, st.y);
-                        ctx.lineTo(st.x - st.length, st.y - st.length * 0.42);
-                        ctx.stroke();
+                        requestAnimationFrame(renderCosmos);
                     }
 
-                    ctx.globalAlpha = 1;
-                    requestAnimationFrame(animate);
+                    resizeCosmos();
+                    window.addEventListener('resize', resizeCosmos);
+                    renderCosmos();
+                } catch (err) {
+                    console.error('Erro no canvas do universo:', err);
                 }
-
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-                animate();
             }
 
             /* ==================================================================
-             * 4. TRILHA SONORA SINTETIZADA (TONE.JS: PAGODINHO ROMÂNTICO + COSMOS)
+             * 4. TRILHA SONORA LOCAL (musica.mp3 — POESIA ACÚSTICA)
              * ================================================================== */
-            let audioReady = false;
-            let cavaquinhoSynth = null;
-            let bassSynth = null;
-            let shakerSynth = null;
-            let cosmosSynth = null;
-            let pagodinSeq = null;
-            let cosmosSeq = null;
-
-            function setupAudioEngines() {
-                if (audioReady || typeof Tone === 'undefined') return;
-
-                const reverb = new Tone.Reverb({ decay: 2.2, wet: 0.28 }).toDestination();
-
-                // Cavaquinho/Violão alegre e suave para o Pagodinho Romântico
-                cavaquinhoSynth = new Tone.PolySynth(Tone.Synth, {
-                    oscillator: { type: 'triangle' },
-                    envelope: { attack: 0.01, decay: 0.22, sustain: 0.08, release: 0.45 }
-                }).connect(reverb);
-                cavaquinhoSynth.volume.value = -13;
-
-                // Baixo / Surdo macio marcando o balanço do pagode
-                bassSynth = new Tone.Synth({
-                    oscillator: { type: 'sine' },
-                    envelope: { attack: 0.02, decay: 0.28, sustain: 0.15, release: 0.35 }
-                }).toDestination();
-                bassSynth.volume.value = -14;
-
-                // Pandeiro/ganzá leve e discreto
-                const shakerFilter = new Tone.Filter(5500, 'highpass').toDestination();
-                shakerSynth = new Tone.NoiseSynth({
-                    noise: { type: 'white' },
-                    envelope: { attack: 0.004, decay: 0.045, sustain: 0 }
-                }).connect(shakerFilter);
-                shakerSynth.volume.value = -28;
-
-                // Piano estelar suave para o modo Universo
-                const deepReverb = new Tone.Reverb({ decay: 4.5, wet: 0.5 }).toDestination();
-                cosmosSynth = new Tone.PolySynth(Tone.Synth, {
-                    oscillator: { type: 'sine' },
-                    envelope: { attack: 0.08, decay: 0.5, sustain: 0.22, release: 2.2 }
-                }).connect(deepReverb);
-                cosmosSynth.volume.value = -15;
-
-                // Progressão alegre de pagode romântico em Sol Maior (Gmaj7 -> Em7 -> Am7 -> D7/9)
-                const pagodinChords = [
-                    { chord: ['G4', 'B4', 'D5', 'F#5'], bass: 'G2' },
-                    { chord: ['E4', 'G4', 'B4', 'D5'], bass: 'E2' },
-                    { chord: ['A4', 'C5', 'E5', 'G5'], bass: 'A2' },
-                    { chord: ['F#4', 'A4', 'C5', 'E5'], bass: 'D2' }
-                ];
-
-                // 16 colcheias por ciclo de 2 compassos (4 tempos por acorde) -> 32 steps no total
-                let stepIdx = 0;
-                pagodinSeq = new Tone.Loop((time) => {
-                    const bar = Math.floor(stepIdx / 8) % pagodinChords.length;
-                    const beatInBar = stepIdx % 8; // 0..7 (colcheias)
-                    const current = pagodinChords[bar];
-
-                    // Batida sincopada característica de pagodinho leve
-                    if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) {
-                        cavaquinhoSynth.triggerAttackRelease(current.chord, '8n', time);
-                    }
-                    // Surdo / Baixo macio
-                    if (beatInBar === 0 || beatInBar === 4 || beatInBar === 7) {
-                        bassSynth.triggerAttackRelease(current.bass, '8n', time);
-                    }
-                    // Balanço suave de pandeiro
-                    if (beatInBar % 2 === 1 || beatInBar === 0) {
-                        shakerSynth.triggerAttackRelease('32n', time);
-                    }
-
-                    stepIdx = (stepIdx + 1) % 32;
-                }, '8n');
-
-                // Arpejo calmo para o modo Noite Estrelada
-                const cosmosNotes = [
-                    'G3', 'D4', 'F#4', 'B4',
-                    'E3', 'B3', 'D4', 'G4',
-                    'A3', 'E4', 'G4', 'C5',
-                    'D3', 'A3', 'C4', 'F#4'
-                ];
-                cosmosSeq = new Tone.Sequence((time, note) => {
-                    cosmosSynth.triggerAttackRelease(note, '2n', time);
-                }, cosmosNotes, '2n');
-
-                audioReady = true;
-            }
-
-            function syncMusicLoops() {
-                if (!audioReady) return;
-                pagodinSeq.stop();
-                cosmosSeq.stop();
-
-                if (state.musicMode === 'pagodin') {
-                    Tone.Transport.bpm.value = 92;
-                    pagodinSeq.start(0);
-                } else {
-                    Tone.Transport.bpm.value = 72;
-                    cosmosSeq.start(0);
-                }
-            }
-
             function updateMusicUI() {
-                const modeLabel = document.getElementById('music-mode-label');
                 const stateIcon = document.getElementById('music-state-icon');
                 const stateText = document.getElementById('music-state-text');
 
-                if (modeLabel) {
-                    modeLabel.textContent = state.musicMode === 'pagodin' ? '🎸 Pagodin' : '✨ Estrelas';
-                }
                 if (stateIcon) stateIcon.textContent = state.musicPlaying ? '❚❚' : '▶';
-                if (stateText) stateText.textContent = state.musicPlaying ? 'Pausar' : 'Tocar';
+                if (stateText) stateText.textContent = state.musicPlaying ? 'Tocando' : 'Poesia Acústica';
             }
 
             function toggleMusic(forcePlay = false) {
                 try {
-                    if (typeof Tone === 'undefined') {
-                        showToast('Áudio indisponível neste navegador.');
-                        return;
-                    }
+                    const audio = document.getElementById('bg-music');
+                    if (!audio) return;
 
                     if (state.musicPlaying && !forcePlay) {
-                        Tone.Transport.pause();
+                        audio.pause();
                         state.musicPlaying = false;
                         updateMusicUI();
                         return;
                     }
 
-                    Tone.start().then(() => {
-                        setupAudioEngines();
-                        syncMusicLoops();
-                        Tone.Transport.start();
+                    audio.volume = 0.72;
+                    const playPromise = audio.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            state.musicPlaying = true;
+                            updateMusicUI();
+                        }).catch(() => {
+                            state.musicPlaying = false;
+                            updateMusicUI();
+                            showToast('Toque em "Poesia Acústica" no topo para iniciar a música 🎶');
+                        });
+                    } else {
                         state.musicPlaying = true;
                         updateMusicUI();
-                    }).catch(() => {
-                        showToast('Toque novamente no botão Tocar para iniciar o som 🎶');
-                    });
+                    }
                 } catch (err) {
-                    console.error('Erro ao iniciar trilha:', err);
+                    console.error('Erro ao tocar musica.mp3:', err);
                 }
             }
 
+            // Brilho sonoro curtinho e suave via Web Audio API (sem interromper o MP3)
+            let sfxCtx = null;
             function playCelebrationChime() {
                 try {
-                    if (typeof Tone === 'undefined') return;
-                    Tone.start().then(() => {
-                        setupAudioEngines();
-                        const now = Tone.now();
-                        cavaquinhoSynth.triggerAttackRelease(['G4', 'B4', 'D5', 'F#5'], '4n', now);
-                        cavaquinhoSynth.triggerAttackRelease(['A4', 'C5', 'E5', 'G5'], '4n', now + 0.16);
-                        cavaquinhoSynth.triggerAttackRelease(['B4', 'D5', 'F#5', 'A5'], '2n', now + 0.32);
-                    }).catch(() => {});
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!sfxCtx) sfxCtx = new AudioCtx();
+                    if (sfxCtx.state === 'suspended') sfxCtx.resume();
+
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    const now = sfxCtx.currentTime;
+                    notes.forEach((freq, i) => {
+                        const osc = sfxCtx.createOscillator();
+                        const gain = sfxCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                        gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.09 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.45);
+                        osc.connect(gain);
+                        gain.connect(sfxCtx.destination);
+                        osc.start(now + i * 0.09);
+                        osc.stop(now + i * 0.09 + 0.48);
+                    });
                 } catch (err) {
                     console.error(err);
                 }
@@ -1614,10 +1623,701 @@
             }
 
             /* ==================================================================
+             * 9.5. JOGO DE FÍSICA GRAVITACIONAL ("ÓRBITA DE NÓS DOIS")
+             * ================================================================== */
+            function initOrbitGame() {
+                const canvas = document.getElementById('orbit-game-canvas');
+                const wrap = document.getElementById('orbit-canvas-wrap');
+                if (!canvas || !wrap) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                // Espaço lógico fixo para física idêntica em celular e computador
+                const W = 640;
+                const H = 500;
+                const SHIP_R = 9;
+                const MAX_DRAG = 135;
+                const LAUNCH_SCALE = 0.068;
+
+                // 4 Fases inspiradas nos 4 anos de Luiz & Pitiú
+                const LEVELS = [
+                    {
+                        id: 0,
+                        shortLabel: '1 • Baile',
+                        title: 'Fase 1 • O Baile de Formatura (2022)',
+                        desc: 'A primeira atração gravitacional! Mire levemente para cima e deixe o planeta curvar a sua órbita até a Pitiú.',
+                        start: { x: 95, y: 255 },
+                        target: { x: 545, y: 255, r: 24 },
+                        memory: { x: 320, y: 192, icon: '💌', name: '1ª Mensagem' },
+                        planets: [
+                            { x: 320, y: 350, r: 34, mu: 1850, color: '#9D86F7', glow: 'rgba(157,134,247,0.32)', label: 'Formatura' }
+                        ],
+                        hintSeed: { vx: 5.5, vy: -1.6 },
+                        winMsg: 'O primeiro encontro no baile de formatura mudou para sempre a trajetória das nossas vidas! ✨'
+                    },
+                    {
+                        id: 1,
+                        shortLabel: '2 • Roots',
+                        title: 'Fase 2 • Rota do César Burg Roots (2023)',
+                        desc: 'Dois campos gravitacionais em jogo! Faça uma curva elegante por cima para pegar o lanche e chegar até a Pitiú.',
+                        start: { x: 85, y: 370 },
+                        target: { x: 548, y: 142, r: 24 },
+                        memory: { x: 345, y: 145, icon: '🍔', name: 'César Burg Roots' },
+                        planets: [
+                            { x: 265, y: 258, r: 33, mu: 2100, color: '#E89AB0', glow: 'rgba(232,154,176,0.32)', label: 'Carinho' },
+                            { x: 432, y: 345, r: 30, mu: 1800, color: '#E9C478', glow: 'rgba(233,196,120,0.28)', label: 'Papo Bom' }
+                        ],
+                        hintSeed: { vx: 4.8, vy: -4.1 },
+                        winMsg: 'Lanche garantido no César Burg Roots e mais horas de conversa inteligente sem ver o relógio passar! 🍔❤️'
+                    },
+                    {
+                        id: 2,
+                        shortLabel: '3 • Capitólio',
+                        title: 'Fase 3 • Mar de Minas: Capitólio (2024)',
+                        desc: 'O asteroide bloqueia o caminho reto! Use o estilingue gravitacional ao redor dos planetas para sobrevoar Capitólio.',
+                        start: { x: 85, y: 252 },
+                        target: { x: 550, y: 252, r: 24 },
+                        memory: { x: 320, y: 66, icon: '🌊', name: 'Capitólio' },
+                        planets: [
+                            { x: 320, y: 150, r: 30, mu: 2350, color: '#38BDF8', glow: 'rgba(56,189,248,0.32)', label: 'Lago Azul' },
+                            { x: 320, y: 368, r: 30, mu: 2100, color: '#E9C478', glow: 'rgba(233,196,120,0.28)', label: 'Cânions' },
+                            { x: 320, y: 256, r: 16, mu: 0, type: 'asteroid', color: '#64748B', glow: 'rgba(148,163,184,0.25)', label: '' }
+                        ],
+                        hintSeed: { vx: 4.8, vy: -3.5 },
+                        winMsg: 'Capitólio conquistado! A prova de que quando a gente sonha junto, nenhum obstáculo segura a nossa rota. 🌊✨'
+                    },
+                    {
+                        id: 3,
+                        shortLabel: '4 • Mundo',
+                        title: 'Fase 4 • Nosso Carro → Mundo Afora (2026+)',
+                        desc: 'Última órbita! Passe pela UNIFEI e pelo Nosso Carro, colete o passaporte e embarque no próximo voo com a Pitiú.',
+                        start: { x: 80, y: 400 },
+                        target: { x: 552, y: 122, r: 24 },
+                        memory: { x: 432, y: 112, icon: '✈️', name: 'Mundo Afora' },
+                        planets: [
+                            { x: 222, y: 290, r: 29, mu: 1850, color: '#9D86F7', glow: 'rgba(157,134,247,0.32)', label: 'UNIFEI' },
+                            { x: 412, y: 248, r: 34, mu: 2450, color: '#E9C478', glow: 'rgba(233,196,120,0.32)', label: 'Nosso Carro' },
+                            { x: 308, y: 170, r: 15, mu: 0, type: 'asteroid', color: '#64748B', glow: 'rgba(148,163,184,0.25)', label: '' }
+                        ],
+                        hintSeed: { vx: 5.2, vy: -4.3 },
+                        winMsg: 'TODAS AS ÓRBITAS COMPLETAS! Física comprovada: nenhuma força no universo consegue separar Luiz & Pitiú. Rumo ao mundo fora do Brasil e a infinitos anos juntos! 🚗✈️❤️'
+                    }
+                ];
+
+                const game = {
+                    levelIdx: 0,
+                    completed: new Set(),
+                    phase: 'aiming', // 'aiming' | 'flying' | 'won'
+                    ship: { x: 0, y: 0, vx: 0, vy: 0 },
+                    trail: [],
+                    particles: [],
+                    memoryCollected: false,
+                    attempts: 0,
+                    dragging: false,
+                    dragOrigin: { x: 0, y: 0 },
+                    dragVector: { x: 0, y: 0 },
+                    showHint: false,
+                    solvedHintVel: null,
+                    bgStars: Array.from({ length: 75 }, () => ({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        r: Math.random() * 1.4 + 0.35,
+                        p: Math.random() * Math.PI * 2
+                    })),
+                    tick: 0
+                };
+
+                // Mapeamento responsivo de coordenadas de tela <-> mundo lógico
+                let renderScale = 1;
+                let offsetX = 0;
+                let offsetY = 0;
+
+                function resizeGameCanvas() {
+                    const rect = wrap.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.floor(rect.width * dpr);
+                    canvas.height = Math.floor(rect.height * dpr);
+
+                    renderScale = Math.min(rect.width / W, rect.height / H);
+                    offsetX = (rect.width - W * renderScale) / 2;
+                    offsetY = (rect.height - H * renderScale) / 2;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                function clientToLogical(clientX, clientY) {
+                    const rect = canvas.getBoundingClientRect();
+                    return {
+                        x: (clientX - rect.left - offsetX) / renderScale,
+                        y: (clientY - rect.top - offsetY) / renderScale
+                    };
+                }
+
+                // Motor de Física Newtoniana compartilhado entre previsão e voo real
+                function stepPhysics(pos, level) {
+                    let { x, y, vx, vy } = pos;
+                    const subSteps = 2;
+                    const subDt = 0.5;
+
+                    for (let s = 0; s < subSteps; s++) {
+                        let ax = 0;
+                        let ay = 0;
+
+                        // Gravidade real dos planetas: a = mu / r²
+                        for (let i = 0; i < level.planets.length; i++) {
+                            const p = level.planets[i];
+                            const dx = p.x - x;
+                            const dy = p.y - y;
+                            const distSq = dx * dx + dy * dy;
+                            const dist = Math.sqrt(distSq) || 1;
+
+                            if (dist < p.r + SHIP_R - 2) {
+                                return { x, y, vx, vy, status: 'crash', hit: p };
+                            }
+
+                            if (p.mu > 0) {
+                                const acc = p.mu / Math.max(distSq, 380);
+                                ax += (acc * dx) / dist;
+                                ay += (acc * dy) / dist;
+                            }
+                        }
+
+                        // Atração romântica suave quando chega pertinho da Pitiú (d -> 0)
+                        const tdx = level.target.x - x;
+                        const tdy = level.target.y - y;
+                        const tDistSq = tdx * tdx + tdy * tdy;
+                        const tDist = Math.sqrt(tDistSq) || 1;
+
+                        if (tDist < level.target.r + SHIP_R + 4) {
+                            return { x: level.target.x, y: level.target.y, vx, vy, status: 'win' };
+                        }
+                        if (tDist < 85) {
+                            const loveAcc = 780 / Math.max(tDistSq, 300);
+                            ax += (loveAcc * tdx) / tDist;
+                            ay += (loveAcc * tdy) / tDist;
+                        }
+
+                        vx += ax * subDt;
+                        vy += ay * subDt;
+                        x += vx * subDt;
+                        y += vy * subDt;
+
+                        if (x < -45 || x > W + 45 || y < -45 || y > H + 45) {
+                            return { x, y, vx, vy, status: 'out' };
+                        }
+                    }
+
+                    return { x, y, vx, vy, status: 'fly' };
+                }
+
+                // Calcula automaticamente uma velocidade vencedora exata para a Dica de Órbita
+                function computeVerifiedHint(level) {
+                    const seed = level.hintSeed;
+                    let bestAny = null;
+                    for (let dvx = -1.6; dvx <= 1.6; dvx += 0.2) {
+                        for (let dvy = -1.6; dvy <= 1.6; dvy += 0.2) {
+                            const candVx = seed.vx + dvx;
+                            const candVy = seed.vy + dvy;
+                            const spd = Math.hypot(candVx, candVy);
+                            if (spd > MAX_DRAG * LAUNCH_SCALE) continue;
+
+                            let cur = { x: level.start.x, y: level.start.y, vx: candVx, vy: candVy };
+                            let gotMem = false;
+                            for (let step = 0; step < 260; step++) {
+                                cur = stepPhysics(cur, level);
+                                if (Math.hypot(cur.x - level.memory.x, cur.y - level.memory.y) < 28) {
+                                    gotMem = true;
+                                }
+                                if (cur.status === 'win') {
+                                    if (gotMem) return { vx: candVx, vy: candVy };
+                                    if (!bestAny) bestAny = { vx: candVx, vy: candVy };
+                                    break;
+                                }
+                                if (cur.status !== 'fly') break;
+                            }
+                        }
+                    }
+                    return bestAny || seed;
+                }
+
+                function spawnParticles(x, y, color, count) {
+                    for (let i = 0; i < count; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = 1 + Math.random() * 3.8;
+                        game.particles.push({
+                            x,
+                            y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            life: 1,
+                            r: 1.5 + Math.random() * 2.5,
+                            color
+                        });
+                    }
+                }
+
+                function updateHUD() {
+                    const level = LEVELS[game.levelIdx];
+                    document.getElementById('orbit-level-title').textContent = level.title;
+                    document.getElementById('orbit-level-desc').textContent = level.desc;
+                    document.getElementById('orbit-attempts-badge').textContent = `Lançamentos: ${game.attempts}`;
+
+                    const memBadge = document.getElementById('orbit-memory-badge');
+                    memBadge.textContent = game.memoryCollected
+                        ? `${level.memory.icon} ${level.memory.name} ✓`
+                        : `${level.memory.icon} ${level.memory.name}: 0/1`;
+                    memBadge.className = game.memoryCollected
+                        ? 'px-2.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-goldSoft'
+                        : 'px-2.5 py-1 rounded-full bg-cosmos/80 border border-white/15 text-stardust';
+
+                    document.getElementById('orbit-progress-label').textContent = `${game.completed.size}/4 fases concluídas`;
+                    renderLevelTabs();
+                }
+
+                function renderLevelTabs() {
+                    const tabsEl = document.getElementById('orbit-level-tabs');
+                    if (!tabsEl) return;
+                    tabsEl.innerHTML = '';
+
+                    LEVELS.forEach((lvl, idx) => {
+                        const active = idx === game.levelIdx;
+                        const done = game.completed.has(idx);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = active
+                            ? 'px-3.5 py-2 rounded-full bg-gradient-to-r from-roseDeep to-roseNebula text-white text-xs font-semibold shadow-md cursor-pointer'
+                            : 'px-3.5 py-2 rounded-full bg-nebula/90 border border-white/15 text-stardust hover:border-gold/45 hover:text-goldSoft text-xs font-medium transition-all cursor-pointer';
+                        btn.textContent = `${done ? '✓ ' : ''}${lvl.shortLabel}`;
+                        btn.addEventListener('click', () => loadLevel(idx));
+                        tabsEl.appendChild(btn);
+                    });
+                }
+
+                function loadLevel(idx, keepAttempts = false) {
+                    game.levelIdx = idx;
+                    const level = LEVELS[idx];
+                    game.phase = 'aiming';
+                    game.ship = { x: level.start.x, y: level.start.y, vx: 0, vy: 0 };
+                    game.trail = [];
+                    game.memoryCollected = false;
+                    if (!keepAttempts) {
+                        game.attempts = 0;
+                        game.showHint = false;
+                        game.solvedHintVel = null;
+                    }
+                    game.dragging = false;
+                    game.dragVector = { x: 0, y: 0 };
+
+                    document.getElementById('orbit-win-overlay').classList.add('hidden');
+                    const tip = document.getElementById('orbit-aim-tip');
+                    if (tip) tip.classList.toggle('hidden', game.attempts > 0);
+                    updateHUD();
+                }
+
+                function handleWin() {
+                    const level = LEVELS[game.levelIdx];
+                    game.phase = 'won';
+                    game.completed.add(game.levelIdx);
+                    spawnParticles(level.target.x, level.target.y, '#E89AB0', 26);
+                    spawnParticles(level.target.x, level.target.y, '#E9C478', 22);
+                    launchCosmicBurst();
+                    playCelebrationChime();
+                    updateHUD();
+
+                    const isLast = game.levelIdx === LEVELS.length - 1;
+                    const allDone = game.completed.size === LEVELS.length;
+
+                    document.getElementById('orbit-win-icon').textContent = allDone ? '🏆✨💖' : `${level.memory.icon} 💖 ✨`;
+                    document.getElementById('orbit-win-tag').textContent = game.memoryCollected
+                        ? `Órbita Perfeita + Memória ${level.memory.name}!`
+                        : 'Órbita Concluída!';
+                    document.getElementById('orbit-win-title').textContent = allDone
+                        ? 'Física do Amor Gabaritada!'
+                        : 'Luiz & Pitiú Reunidos!';
+                    document.getElementById('orbit-win-msg').textContent = level.winMsg;
+
+                    const nextBtn = document.getElementById('orbit-next-level-btn');
+                    nextBtn.textContent = isLast ? 'Voltar para Fase 1 ↺' : 'Próxima fase →';
+                    document.getElementById('orbit-win-overlay').classList.remove('hidden');
+                }
+
+                // Controles de Mouse e Toque (Arraste em qualquer lugar do canvas!)
+                function beginAim(clientX, clientY) {
+                    if (game.phase === 'won') return;
+                    if (game.phase === 'flying') {
+                        loadLevel(game.levelIdx, true);
+                    }
+                    game.dragging = true;
+                    game.dragOrigin = clientToLogical(clientX, clientY);
+                    game.dragVector = { x: 0, y: 0 };
+                    const tip = document.getElementById('orbit-aim-tip');
+                    if (tip) tip.classList.add('hidden');
+                }
+
+                function moveAim(clientX, clientY) {
+                    if (!game.dragging) return;
+                    const pt = clientToLogical(clientX, clientY);
+                    let dx = pt.x - game.dragOrigin.x;
+                    let dy = pt.y - game.dragOrigin.y;
+                    const mag = Math.hypot(dx, dy);
+                    if (mag > MAX_DRAG) {
+                        dx = (dx / mag) * MAX_DRAG;
+                        dy = (dy / mag) * MAX_DRAG;
+                    }
+                    game.dragVector = { x: dx, y: dy };
+                }
+
+                function releaseAim() {
+                    if (!game.dragging) return;
+                    game.dragging = false;
+                    const mag = Math.hypot(game.dragVector.x, game.dragVector.y);
+                    if (mag < 12) {
+                        game.dragVector = { x: 0, y: 0 };
+                        return;
+                    }
+
+                    const level = LEVELS[game.levelIdx];
+                    game.ship = {
+                        x: level.start.x,
+                        y: level.start.y,
+                        vx: -game.dragVector.x * LAUNCH_SCALE,
+                        vy: -game.dragVector.y * LAUNCH_SCALE
+                    };
+                    game.trail = [{ x: game.ship.x, y: game.ship.y }];
+                    game.phase = 'flying';
+                    game.attempts += 1;
+                    updateHUD();
+                }
+
+                // Eventos de Mouse
+                canvas.addEventListener('mousedown', (e) => beginAim(e.clientX, e.clientY));
+                window.addEventListener('mousemove', (e) => {
+                    if (game.dragging) moveAim(e.clientX, e.clientY);
+                });
+                window.addEventListener('mouseup', () => {
+                    if (game.dragging) releaseAim();
+                });
+
+                // Eventos de Toque (Celular / Tablet)
+                canvas.addEventListener('touchstart', (e) => {
+                    if (!e.touches.length) return;
+                    e.preventDefault();
+                    beginAim(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: false });
+
+                canvas.addEventListener('touchmove', (e) => {
+                    if (!game.dragging || !e.touches.length) return;
+                    e.preventDefault();
+                    moveAim(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: false });
+
+                canvas.addEventListener('touchend', (e) => {
+                    if (game.dragging) {
+                        e.preventDefault();
+                        releaseAim();
+                    }
+                }, { passive: false });
+
+                // Botões externos ao Canvas
+                document.getElementById('orbit-reset-btn').addEventListener('click', () => loadLevel(game.levelIdx, true));
+                document.getElementById('orbit-hint-btn').addEventListener('click', () => {
+                    const level = LEVELS[game.levelIdx];
+                    if (!game.solvedHintVel) {
+                        game.solvedHintVel = computeVerifiedHint(level);
+                    }
+                    game.showHint = !game.showHint;
+                    if (game.showHint) {
+                        showToast('Dica ativada: arraste até a órbita pontilhada dourada 💡✨');
+                    }
+                });
+
+                document.getElementById('orbit-next-level-btn').addEventListener('click', () => {
+                    const nextIdx = (game.levelIdx + 1) % LEVELS.length;
+                    loadLevel(nextIdx, false);
+                });
+                document.getElementById('orbit-replay-level-btn').addEventListener('click', () => {
+                    loadLevel(game.levelIdx, false);
+                });
+
+                // Loop de Atualização e Renderização
+                function drawFrame() {
+                    game.tick += 1;
+                    const level = LEVELS[game.levelIdx];
+
+                    // Atualiza voo real
+                    if (game.phase === 'flying') {
+                        const res = stepPhysics(game.ship, level);
+                        game.ship.x = res.x;
+                        game.ship.y = res.y;
+                        game.ship.vx = res.vx;
+                        game.ship.vy = res.vy;
+
+                        game.trail.push({ x: res.x, y: res.y });
+                        if (game.trail.length > 130) game.trail.shift();
+
+                        // Checa coleta da estrela de memória
+                        if (!game.memoryCollected && Math.hypot(res.x - level.memory.x, res.y - level.memory.y) < 26) {
+                            game.memoryCollected = true;
+                            spawnParticles(level.memory.x, level.memory.y, '#F5DFB0', 18);
+                            showToast(`${level.memory.icon} Memória "${level.memory.name}" coletada!`);
+                            updateHUD();
+                        }
+
+                        if (res.status === 'win') {
+                            handleWin();
+                        } else if (res.status === 'crash' || res.status === 'out') {
+                            spawnParticles(res.x, res.y, '#E89AB0', 14);
+                            setTimeout(() => {
+                                if (game.phase === 'flying') loadLevel(game.levelIdx, true);
+                            }, 340);
+                            game.phase = 'aiming';
+                            game.ship = { x: level.start.x, y: level.start.y, vx: 0, vy: 0 };
+                        }
+                    }
+
+                    // Atualiza partículas
+                    for (let i = game.particles.length - 1; i >= 0; i--) {
+                        const pt = game.particles[i];
+                        pt.x += pt.vx;
+                        pt.y += pt.vy;
+                        pt.life -= 0.025;
+                        if (pt.life <= 0) game.particles.splice(i, 1);
+                    }
+
+                    // Limpa canvas
+                    const rect = wrap.getBoundingClientRect();
+                    ctx.clearRect(0, 0, rect.width, rect.height);
+
+                    ctx.save();
+                    ctx.translate(offsetX, offsetY);
+                    ctx.scale(renderScale, renderScale);
+
+                    // Fundo cósmico sutil
+                    const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 30, W * 0.5, H * 0.5, W * 0.72);
+                    bgGrad.addColorStop(0, '#101936');
+                    bgGrad.addColorStop(1, '#040711');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // Estrelas de fundo cintilantes
+                    for (let i = 0; i < game.bgStars.length; i++) {
+                        const s = game.bgStars[i];
+                        ctx.globalAlpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(game.tick * 0.03 + s.p));
+                        ctx.fillStyle = '#F7F3EA';
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    // Desenha Dica de Órbita (se ativada)
+                    if (game.showHint && game.solvedHintVel && game.phase === 'aiming') {
+                        let sim = { x: level.start.x, y: level.start.y, vx: game.solvedHintVel.vx, vy: game.solvedHintVel.vy };
+                        ctx.strokeStyle = 'rgba(233, 196, 120, 0.45)';
+                        ctx.setLineDash([5, 6]);
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(sim.x, sim.y);
+                        for (let k = 0; k < 140; k++) {
+                            sim = stepPhysics(sim, level);
+                            ctx.lineTo(sim.x, sim.y);
+                            if (sim.status !== 'fly') break;
+                        }
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+
+                    // Planetas e Campos Gravitacionais
+                    level.planets.forEach((p) => {
+                        if (p.mu > 0) {
+                            // Anéis de campo gravitacional
+                            for (let ring = 1; ring <= 2; ring++) {
+                                ctx.strokeStyle = p.glow;
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.arc(p.x, p.y, p.r + ring * 26 + Math.sin(game.tick * 0.03) * 2, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+
+                            const glowGrad = ctx.createRadialGradient(p.x, p.y, p.r * 0.4, p.x, p.y, p.r * 2.1);
+                            glowGrad.addColorStop(0, p.glow);
+                            glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                            ctx.fillStyle = glowGrad;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        // Corpo do planeta / asteroide
+                        const bodyGrad = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.15, p.x, p.y, p.r);
+                        bodyGrad.addColorStop(0, '#FFFFFF');
+                        bodyGrad.addColorStop(0.28, p.color);
+                        bodyGrad.addColorStop(1, '#0B1024');
+                        ctx.fillStyle = bodyGrad;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (p.label) {
+                            ctx.fillStyle = 'rgba(247, 243, 234, 0.85)';
+                            ctx.font = '500 10px "JetBrains Mono", monospace';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(p.label, p.x, p.y + p.r + 14);
+                        }
+                    });
+
+                    // Estrela Colecionável da Memória
+                    if (!game.memoryCollected) {
+                        const bobY = Math.sin(game.tick * 0.07) * 4;
+                        const mx = level.memory.x;
+                        const my = level.memory.y + bobY;
+
+                        const memGlow = ctx.createRadialGradient(mx, my, 2, mx, my, 24);
+                        memGlow.addColorStop(0, 'rgba(233, 196, 120, 0.55)');
+                        memGlow.addColorStop(1, 'rgba(233, 196, 120, 0)');
+                        ctx.fillStyle = memGlow;
+                        ctx.beginPath();
+                        ctx.arc(mx, my, 24, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.font = '20px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(level.memory.icon, mx, my);
+                    }
+
+                    // Destino: Pitiú (Estrela Rosa Brilhante com Aura)
+                    const tx = level.target.x;
+                    const ty = level.target.y;
+                    const pulse = 1 + 0.08 * Math.sin(game.tick * 0.08);
+
+                    // Anel de atração d -> 0
+                    ctx.strokeStyle = 'rgba(232, 154, 176, 0.28)';
+                    ctx.setLineDash([4, 5]);
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(tx, ty, 52 * pulse, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    const targetGlow = ctx.createRadialGradient(tx, ty, 4, tx, ty, level.target.r * 2.2);
+                    targetGlow.addColorStop(0, 'rgba(232, 154, 176, 0.7)');
+                    targetGlow.addColorStop(1, 'rgba(232, 154, 176, 0)');
+                    ctx.fillStyle = targetGlow;
+                    ctx.beginPath();
+                    ctx.arc(tx, ty, level.target.r * 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#E89AB0';
+                    ctx.beginPath();
+                    ctx.arc(tx, ty, level.target.r * pulse, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '15px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('♥', tx, ty + 1);
+
+                    ctx.fillStyle = '#F5DFB0';
+                    ctx.font = '600 11px "JetBrains Mono", monospace';
+                    ctx.fillText('Pitiú ✨', tx, ty + level.target.r + 16);
+
+                    // Previsão em tempo real da órbita enquanto o jogador mira
+                    if (game.dragging && Math.hypot(game.dragVector.x, game.dragVector.y) >= 12) {
+                        const sx = level.start.x;
+                        const sy = level.start.y;
+
+                        // Linha elástica de estilingue
+                        ctx.strokeStyle = 'rgba(245, 223, 176, 0.55)';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy);
+                        ctx.lineTo(sx + game.dragVector.x * 0.65, sy + game.dragVector.y * 0.65);
+                        ctx.stroke();
+
+                        // Trajetória Newtoniana prevista
+                        let sim = {
+                            x: sx,
+                            y: sy,
+                            vx: -game.dragVector.x * LAUNCH_SCALE,
+                            vy: -game.dragVector.y * LAUNCH_SCALE
+                        };
+                        for (let k = 0; k < 105; k++) {
+                            sim = stepPhysics(sim, level);
+                            if (k % 3 === 0) {
+                                ctx.fillStyle = `rgba(245, 223, 176, ${Math.max(0.12, 0.9 - k / 115)})`;
+                                ctx.beginPath();
+                                ctx.arc(sim.x, sim.y, k % 6 === 0 ? 2.6 : 1.7, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                            if (sim.status !== 'fly') break;
+                        }
+                    }
+
+                    // Rastro luminoso do Luiz em voo
+                    if (game.trail.length > 1) {
+                        for (let i = 1; i < game.trail.length; i++) {
+                            const alpha = i / game.trail.length;
+                            ctx.strokeStyle = `rgba(233, 196, 120, ${alpha * 0.85})`;
+                            ctx.lineWidth = 1.5 + alpha * 2.5;
+                            ctx.beginPath();
+                            ctx.moveTo(game.trail[i - 1].x, game.trail[i - 1].y);
+                            ctx.lineTo(game.trail[i].x, game.trail[i].y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Estrela do Luiz (jogador)
+                    const lx = game.ship.x;
+                    const ly = game.ship.y;
+                    const shipGlow = ctx.createRadialGradient(lx, ly, 2, lx, ly, 22);
+                    shipGlow.addColorStop(0, 'rgba(233, 196, 120, 0.9)');
+                    shipGlow.addColorStop(1, 'rgba(233, 196, 120, 0)');
+                    ctx.fillStyle = shipGlow;
+                    ctx.beginPath();
+                    ctx.arc(lx, ly, 22, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#F7F3EA';
+                    ctx.beginPath();
+                    ctx.arc(lx, ly, SHIP_R, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (game.phase === 'aiming') {
+                        ctx.fillStyle = '#F5DFB0';
+                        ctx.font = '600 11px "JetBrains Mono", monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Luiz', lx, ly + 22);
+                    }
+
+                    // Partículas
+                    for (let i = 0; i < game.particles.length; i++) {
+                        const pt = game.particles[i];
+                        ctx.globalAlpha = Math.max(0, pt.life);
+                        ctx.fillStyle = pt.color;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    ctx.restore();
+                    requestAnimationFrame(drawFrame);
+                }
+
+                resizeGameCanvas();
+                window.addEventListener('resize', resizeGameCanvas);
+                loadLevel(0, false);
+                drawFrame();
+            }
+
+            /* ==================================================================
              * 10. INICIALIZAÇÃO COMPLETA (WINDOW ONLOAD)
              * ================================================================== */
             window.onload = function () {
                 initCosmosCanvas();
+                initOrbitGame();
                 updateCounter();
                 setInterval(updateCounter, 1000);
 
@@ -1633,7 +2333,7 @@
                 renderQuiz();
                 updateMusicUI();
 
-                // Botão de abrir a experiência (Tela inicial)
+                // Botão de abrir a experiência (Tela inicial) — dispara o Poesia Acústica automaticamente
                 document.getElementById('open-experience-btn').addEventListener('click', () => {
                     const overlay = document.getElementById('intro-overlay');
                     overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
@@ -1642,18 +2342,8 @@
                     launchCosmicBurst();
                 });
 
-                // Controles de música
+                // Controle de música (Poesia Acústica)
                 document.getElementById('music-toggle-btn').addEventListener('click', () => toggleMusic(false));
-                document.getElementById('music-mode-btn').addEventListener('click', () => {
-                    state.musicMode = state.musicMode === 'pagodin' ? 'cosmos' : 'pagodin';
-                    updateMusicUI();
-                    if (state.musicPlaying) {
-                        syncMusicLoops();
-                    }
-                    showToast(state.musicMode === 'pagodin'
-                        ? 'Modo Pagodinho Romântico ativado 🎸❤️'
-                        : 'Modo Noite Estrelada ativado ✨');
-                });
 
                 // Foto favorita do Hero abre no Lightbox
                 document.getElementById('hero-favorite-trigger').addEventListener('click', () => {
