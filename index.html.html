@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Anos de Nós ❤️</title>
+
+    <!-- Google Fonts: Inter para leitura moderna e Playfair Display para elegância romântica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js para melodia romântica suave opcional (sem URLs de áudio externas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Configuração personalizada do Tailwind CSS (cores, fontes e animações) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FDF9F6',
+                        blush: '#F7E7EB',
+                        roseSoft: '#E8C5CE',
+                        wine: '#7A1C38',
+                        wineDark: '#571126',
+                        ink: '#2C2225',
+                        muted: '#6E5B61',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+                        },
+                        pulseHeart: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '15%': { transform: 'scale(1.16)' },
+                            '30%': { transform: 'scale(1)' },
+                            '45%': { transform: 'scale(1.12)' },
+                            '60%': { transform: 'scale(1)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        petalFall: {
+                            '0%': { transform: 'translateY(-10vh) translateX(0) rotate(0deg)', opacity: '0' },
+                            '15%': { opacity: '0.65' },
+                            '85%': { opacity: '0.5' },
+                            '100%': { transform: 'translateY(105vh) translateX(40px) rotate(360deg)', opacity: '0' },
+                        }
+                    },
+                    animation: {
+                        floatSlow: 'floatSlow 6s ease-in-out infinite',
+                        pulseHeart: 'pulseHeart 2.2s ease-in-out infinite',
+                        fadeUp: 'fadeUp 0.8s ease-out forwards',
+                        petalFall: 'petalFall 14s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-roseSoft selection:text-wineDark overflow-x-hidden">
+
+    <!-- ==================== TELA DE ABERTURA (ENVELOPE INTERATIVO) ==================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-cream via-blush to-roseSoft/60 px-6 text-center transition-all duration-1000">
+        <!-- Pétalas decorativas sutis no fundo -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" id="intro-petals"></div>
+
+        <div class="relative z-10 max-w-md w-full bg-white/80 backdrop-blur-md border border-roseSoft/70 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-wine/10">
+            <p class="text-xs uppercase tracking-[0.28em] text-wine/80 font-semibold mb-3">27 de Dezembro • 4 Anos</p>
+            <h1 class="font-serif text-3xl sm:text-4xl text-wineDark leading-tight mb-3">
+                Para o amor da minha vida
+            </h1>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+                Preparei um cantinho especial para celebrar os nossos <span class="font-semibold text-wine">4 anos juntos</span>. Aumente um pouquinho o som se quiser.
+            </p>
+
+            <!-- Botão de Selo de Cera / Abrir Carta -->
+            <button id="open-experience-btn" type="button" class="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-full bg-wine text-white font-medium text-base shadow-lg shadow-wine/30 hover:bg-wineDark active:scale-95 transition-all duration-300 cursor-pointer">
+                <svg class="w-5 h-5 animate-pulseHeart fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Abrir nossa história</span>
+            </button>
+
+            <p class="mt-5 text-xs text-muted/80">Feito com todo o meu amor, por <span class="js-sender-name font-medium text-wine">Seu Nome</span></p>
+        </div>
+    </div>
+
+    <!-- ==================== BARRA SUPERIOR FLUTUANTE ==================== -->
+    <header class="sticky top-0 z-30 bg-cream/85 backdrop-blur-md border-b border-roseSoft/50 transition-all">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Marca do Casal -->
+            <a href="#inicio" class="flex items-center gap-2 text-wineDark font-serif font-semibold text-lg tracking-tight">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush text-wine text-sm">♥</span>
+                <span class="truncate max-w-[170px] sm:max-w-none">
+                    <span class="js-sender-name">Lucas</span> &amp; <span class="js-partner-name">Mariana</span>
+                </span>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm text-muted font-medium">
+                <a href="#contador" class="hover:text-wine transition-colors">Nosso Tempo</a>
+                <a href="#linha-do-tempo" class="hover:text-wine transition-colors">4 Anos</a>
+                <a href="#galeria" class="hover:text-wine transition-colors">Memórias</a>
+                <a href="#motivos" class="hover:text-wine transition-colors">Motivos</a>
+                <a href="#quiz" class="hover:text-wine transition-colors">Quiz</a>
+                <a href="#carta" class="hover:text-wine transition-colors">Carta</a>
+            </nav>
+
+            <!-- Botão de Música Suave -->
+            <div class="flex items-center gap-2">
+                <button id="music-toggle-btn" type="button" aria-label="Ativar ou pausar música ambiente" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-blush/80 hover:bg-roseSoft/70 text-wineDark text-xs sm:text-sm font-medium transition-all active:scale-95 cursor-pointer">
+                    <svg id="music-icon-off" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                    </svg>
+                    <span id="music-label">Tocar melodia</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="relative">
+
+        <!-- ==================== 1. HERO / CAPA ==================== -->
+        <section id="inicio" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+            <!-- Brilho de fundo suave -->
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[90vw] max-w-2xl h-80 rounded-full bg-roseSoft/40 blur-3xl"></div>
+
+            <div class="relative max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-roseSoft text-wine text-xs sm:text-sm font-medium shadow-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-wine animate-ping"></span>
+                    <span id="hero-date-badge">27 de Dezembro de 2022 — 27 de Dezembro de 2026</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-wineDark tracking-tight leading-[1.1] mb-6">
+                    4 Anos escolhendo<br>
+                    <span class="italic font-normal text-wine">você todos os dias</span>
+                </h1>
+
+                <p id="hero-subtitle" class="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed mb-10">
+                    Quatro voltas ao redor do sol, incontáveis risadas, abraços que curam qualquer dia difícil e a certeza de que a minha parte favorita da vida é caminhar ao seu lado.
+                </p>
+
+                <!-- Foto Principal em Moldura Editorial -->
+                <div class="relative max-w-xl mx-auto mb-10">
+                    <div class="relative rounded-3xl overflow-hidden bg-white p-2.5 sm:p-3.5 shadow-2xl shadow-wine/15 border border-roseSoft/60">
+                        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-blush">
+                            <img
+                                src="https://placehold.co/900x675/F7E7EB/7A1C38?text=Nossa+Foto+Favorita+%E2%99%A5"
+                                alt="Foto favorita do casal"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x675/F7E7EB/7A1C38?text=4+Anos+de+Amor';"
+                                class="w-full h-full object-cover"
+                            >
+                            <!-- Etiqueta discreta sobre a foto -->
+                            <div class="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 bg-white/85 backdrop-blur-md rounded-2xl px-4 py-2.5 flex items-center justify-between text-left shadow-sm">
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-wine font-semibold">Nosso Capítulo 04</p>
+                                    <p class="text-xs sm:text-sm text-ink font-medium">Substitua esta imagem pela foto favorita de vocês</p>
+                                </div>
+                                <span class="text-wine text-lg">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="#linha-do-tempo" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-wine text-white font-medium text-sm sm:text-base shadow-lg shadow-wine/25 hover:bg-wineDark transition-all active:scale-95">
+                        Relembrar nossa história
+                    </a>
+                    <a href="#carta" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-wineDark border border-roseSoft font-medium text-sm sm:text-base hover:bg-blush/60 transition-all active:scale-95">
+                        Ler minha carta para você
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. CONTADOR EM TEMPO REAL ==================== -->
+        <section id="contador" class="py-14 sm:py-20 px-4 sm:px-6 bg-white border-y border-roseSoft/50">
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Cada segundo ao seu lado conta</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Nosso tempo juntos</h2>
+                <p id="anniversary-status-msg" class="text-sm sm:text-base text-muted mb-8">
+                    Contando desde o dia em que tudo começou...
+                </p>
+
+                <!-- Grade do Contador -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-6">
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-years" class="font-serif text-3xl sm:text-4xl font-bold text-wine">0</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Anos</div>
+                    </div>
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-months" class="font-serif text-3xl sm:text-4xl font-bold text-wine">0</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Meses</div>
+                    </div>
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-days" class="font-serif text-3xl sm:text-4xl font-bold text-wine">0</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Dias</div>
+                    </div>
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-hours" class="font-serif text-3xl sm:text-4xl font-bold text-wine">00</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Horas</div>
+                    </div>
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-wine">00</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Minutos</div>
+                    </div>
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div id="count-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-wine">00</div>
+                        <div class="text-xs uppercase tracking-wider text-muted mt-1">Segundos</div>
+                    </div>
+                </div>
+
+                <!-- Curiosidade do Total de Dias -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 rounded-2xl bg-blush/60 text-wineDark text-xs sm:text-sm">
+                    <span>✨ Mais de <strong id="total-days-count">1.460</strong> dias amando você</span>
+                    <span class="hidden sm:inline text-roseSoft">•</span>
+                    <span>♾️ E isso é só o começo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LINHA DO TEMPO DOS 4 ANOS ==================== -->
+        <section id="linha-do-tempo" class="py-16 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 sm:mb-16">
+                    <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Capítulo por Capítulo</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Nossos 4 Anos em Memórias</h2>
+                    <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+                        Um resumo dos momentos que marcaram cada ano da nossa caminhada juntos.
+                    </p>
+                </div>
+
+                <!-- Container da Linha do Tempo -->
+                <div class="relative space-y-8 sm:space-y-12 before:hidden sm:before:block before:absolute before:left-1/2 before:top-4 before:bottom-4 before:w-0.5 before:-translate-x-1/2 before:bg-roseSoft">
+
+                    <!-- Ano 1 -->
+                    <article class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                        <div class="sm:text-right order-2 sm:order-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-blush text-wine text-xs font-semibold mb-2">Ano 01 • 2022 / 2023</span>
+                            <h3 class="font-serif text-2xl text-wineDark mb-2">O Início de Tudo</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                O friozinho na barriga das primeiras conversas, os primeiros encontros que pareciam durar segundos e o momento exato em que eu percebi que você era diferente de tudo o que eu já tinha vivido.
+                            </p>
+                        </div>
+                        <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-wine text-white items-center justify-center font-serif font-bold shadow-md border-4 border-cream">1</div>
+                        <div class="order-1 sm:order-2">
+                            <div class="rounded-3xl overflow-hidden bg-white p-2 shadow-lg shadow-wine/10 border border-roseSoft/60">
+                                <img
+                                    src="https://placehold.co/600x400/F7E7EB/7A1C38?text=Ano+1:+Nosso+Inicio"
+                                    alt="Memória do primeiro ano"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/F7E7EB/7A1C38?text=Ano+1';"
+                                    class="w-full h-52 sm:h-56 object-cover rounded-2xl"
+                                >
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ano 2 -->
+                    <article class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                        <div class="order-1">
+                            <div class="rounded-3xl overflow-hidden bg-white p-2 shadow-lg shadow-wine/10 border border-roseSoft/60">
+                                <img
+                                    src="https://placehold.co/600x400/F2DCE2/7A1C38?text=Ano+2:+Cumplicidade"
+                                    alt="Memória do segundo ano"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/F2DCE2/7A1C38?text=Ano+2';"
+                                    class="w-full h-52 sm:h-56 object-cover rounded-2xl"
+                                >
+                            </div>
+                        </div>
+                        <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-wine text-white items-center justify-center font-serif font-bold shadow-md border-4 border-cream">2</div>
+                        <div class="order-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-blush text-wine text-xs font-semibold mb-2">Ano 02 • 2023 / 2024</span>
+                            <h3 class="font-serif text-2xl text-wineDark mb-2">Cumplicidade e Risadas</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                O ano das nossas piadas internas, de descobrir manias um do outro e de transformar qualquer programa simples — até um filme no sofá — no melhor lugar do mundo.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Ano 3 -->
+                    <article class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                        <div class="sm:text-right order-2 sm:order-1">
+                            <span class="inline-block px-3 py-1 rounded-full bg-blush text-wine text-xs font-semibold mb-2">Ano 03 • 2024 / 2025</span>
+                            <h3 class="font-serif text-2xl text-wineDark mb-2">Crescendo Juntos</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Aprendemos ainda mais a ser porto seguro um para o outro. Celebramos vitórias, superamos dias corridos de mãos dadas e vimos o nosso amor ficar ainda mais forte e maduro.
+                            </p>
+                        </div>
+                        <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-wine text-white items-center justify-center font-serif font-bold shadow-md border-4 border-cream">3</div>
+                        <div class="order-1 sm:order-2">
+                            <div class="rounded-3xl overflow-hidden bg-white p-2 shadow-lg shadow-wine/10 border border-roseSoft/60">
+                                <img
+                                    src="https://placehold.co/600x400/EDD1D9/7A1C38?text=Ano+3:+Parceria"
+                                    alt="Memória do terceiro ano"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/EDD1D9/7A1C38?text=Ano+3';"
+                                    class="w-full h-52 sm:h-56 object-cover rounded-2xl"
+                                >
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ano 4 -->
+                    <article class="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-center">
+                        <div class="order-1">
+                            <div class="rounded-3xl overflow-hidden bg-white p-2 shadow-lg shadow-wine/10 border border-roseSoft/60">
+                                <img
+                                    src="https://placehold.co/600x400/E8C5CE/571126?text=Ano+4:+Nosso+Hoje+%E2%99%A5"
+                                    alt="Memória do quarto ano"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/E8C5CE/571126?text=Ano+4';"
+                                    class="w-full h-52 sm:h-56 object-cover rounded-2xl"
+                                >
+                            </div>
+                        </div>
+                        <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-wine text-white items-center justify-center font-serif font-bold shadow-md border-4 border-cream">4</div>
+                        <div class="order-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-wine text-white text-xs font-semibold mb-2">Ano 04 • 2025 / 2026</span>
+                            <h3 class="font-serif text-2xl text-wineDark mb-2">Nosso Presente e Futuro</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Quatro anos depois, o meu coração ainda acelera quando vejo o seu sorriso. Obrigado por ser minha melhor amiga, minha paz e o meu maior sonho realizado. Que venham muitos outros anos!
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. GALERIA POLAROID INTERATIVA ==================== -->
+        <section id="galeria" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-y border-roseSoft/50">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Mural de Afeto</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Alguns dos Nossos Momentos</h2>
+                    <p class="text-sm sm:text-base text-muted">Toque em qualquer foto para ampliar e ler a legenda.</p>
+                </div>
+
+                <!-- Grid de Polaroids -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Renderizado dinamicamente via JS para manter tudo fácil de editar -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. POTE DE MOTIVOS ("POR QUE EU TE AMO") ==================== -->
+        <section id="motivos" class="py-16 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Interativo</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Por que eu te amo?</h2>
+                <p class="text-sm sm:text-base text-muted mb-10">
+                    Toque no botão abaixo sempre que quiser lembrar de um dos infinitos motivos pelos quais sou apaixonado por você.
+                </p>
+
+                <!-- Cartão do Motivo -->
+                <div class="relative bg-white border border-roseSoft rounded-3xl p-8 sm:p-12 shadow-xl shadow-wine/10 mb-8 transition-all">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush text-wine font-serif font-bold text-lg mb-5" id="reason-number">#01</div>
+                    <p id="reason-text" class="font-serif italic text-xl sm:text-2xl text-wineDark leading-relaxed min-h-[84px] flex items-center justify-center transition-opacity duration-300">
+                        "Porque o seu sorriso tem o poder de transformar qualquer dia comum no meu dia favorito."
+                    </p>
+                    <p class="mt-6 text-xs text-muted" id="reason-counter">Motivo 1 de 12</p>
+                </div>
+
+                <button id="next-reason-btn" type="button" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-wine text-white font-medium text-sm sm:text-base shadow-lg shadow-wine/25 hover:bg-wineDark active:scale-95 transition-all cursor-pointer">
+                    <span>Sortear outro motivo</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 6. MINI QUIZ DO CASAL ==================== -->
+        <section id="quiz" class="py-16 sm:py-24 px-4 sm:px-6 bg-blush/45 border-y border-roseSoft/50">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Brincadeira de 4 Anos</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Mini Quiz de Nós Dois</h2>
+                    <p class="text-sm sm:text-base text-muted">Vamos ver se você está com a memória afiada para os nossos 4 anos!</p>
+                </div>
+
+                <!-- Card do Quiz -->
+                <div id="quiz-card" class="bg-white rounded-3xl p-6 sm:p-9 border border-roseSoft shadow-xl shadow-wine/10">
+                    <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-wine/80 mb-4">
+                        <span id="quiz-progress-text">Pergunta 1 de 3</span>
+                        <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-blush text-wine">0 acertos</span>
+                    </div>
+
+                    <!-- Barra de Progresso -->
+                    <div class="w-full h-2 rounded-full bg-blush overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="h-full bg-wine rounded-full transition-all duration-500" style="width: 33%;"></div>
+                    </div>
+
+                    <h3 id="quiz-question" class="font-serif text-xl sm:text-2xl text-wineDark mb-6 leading-snug">
+                        Carregando pergunta...
+                    </h3>
+
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Opções inseridas via JS -->
+                    </div>
+
+                    <!-- Feedback da resposta -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-sm leading-relaxed"></div>
+
+                    <div id="quiz-next-wrap" class="hidden mt-6 text-right">
+                        <button id="quiz-next-btn" type="button" class="px-6 py-3 rounded-full bg-wine text-white text-sm font-medium hover:bg-wineDark active:scale-95 transition-all cursor-pointer">
+                            Próxima pergunta →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CARTA ABERTA DOS 4 ANOS ==================== -->
+        <section id="carta" class="py-16 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-xs uppercase tracking-[0.25em] text-wine font-semibold mb-2">Do meu coração para o seu</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-wineDark mb-3">Uma Carta Para Você</h2>
+                </div>
+
+                <!-- Envelope fechado / Carta aberta -->
+                <div class="bg-white rounded-3xl border border-roseSoft shadow-2xl shadow-wine/10 overflow-hidden">
+                    <!-- Cabeçalho decorativo da carta -->
+                    <div class="bg-gradient-to-r from-wineDark via-wine to-wineDark px-6 sm:px-10 py-6 text-white flex items-center justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.2em] text-roseSoft">27 de Dezembro de 2026</p>
+                            <h3 class="font-serif text-xl sm:text-2xl mt-1">Feliz 4 Anos, <span class="js-partner-name">Mariana</span> ❤️</h3>
+                        </div>
+                        <button id="toggle-letter-btn" type="button" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-medium backdrop-blur-sm transition-all active:scale-95 cursor-pointer">
+                            Abrir carta
+                        </button>
+                    </div>
+
+                    <!-- Estado Fechado -->
+                    <div id="letter-closed-view" class="p-8 sm:p-12 text-center">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-blush text-wine flex items-center justify-center text-2xl mb-4 animate-floatSlow">💌</div>
+                        <p class="text-muted text-sm sm:text-base mb-6 max-w-md mx-auto">
+                            Escrevi algumas palavras especiais para celebrar o nosso dia. Toque abaixo para abrir o envelope.
+                        </p>
+                        <button id="open-letter-main-btn" type="button" class="px-7 py-3.5 rounded-full bg-wine text-white font-medium text-sm sm:text-base shadow-md hover:bg-wineDark active:scale-95 transition-all cursor-pointer">
+                            Ler a carta completa
+                        </button>
+                    </div>
+
+                    <!-- Estado Aberto -->
+                    <div id="letter-open-view" class="hidden p-7 sm:p-12 bg-[radial-gradient(#f3dde3_1px,transparent_1px)] [background-size:24px_24px]">
+                        <div class="bg-white/95 rounded-2xl p-6 sm:p-8 border border-roseSoft/50">
+                            <p class="font-serif italic text-wine text-lg mb-5">Meu amor,</p>
+                            <div id="letter-body-content" class="space-y-4 text-ink/90 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+Hoje completamos 4 anos juntos, e quando olho para trás, meu coração só transborda gratidão. Quatro anos construindo memórias, aprendendo um com o outro e descobrindo que o amor de verdade mora nos detalhes mais simples do dia a dia.
+
+Obrigado por ser minha companheira de todas as horas, por segurar minha mão nos momentos difíceis e por multiplicar minha alegria nos dias felizes. Você me faz querer ser uma pessoa melhor a cada manhã.
+
+Se eu pudesse voltar no tempo, escolheria você de novo, sem pensar duas vezes — em cada risada, em cada abraço, em cada plano que ainda vamos realizar juntos.
+
+Feliz 4 anos de namoro! Eu te amo infinitamente.
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-roseSoft/60 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-muted">Com todo o meu amor,</p>
+                                    <p class="font-serif italic text-2xl text-wineDark mt-1 js-sender-name">Lucas</p>
+                                </div>
+                                <button id="send-love-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-blush hover:bg-roseSoft/80 text-wineDark text-sm font-medium transition-all active:scale-95 cursor-pointer">
+                                    <span>Enviar um abraço virtual</span>
+                                    <span>🤗❤️</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="py-10 px-4 text-center border-t border-roseSoft/60 bg-white">
+        <p class="font-serif text-lg text-wineDark mb-1">
+            <span class="js-sender-name">Lucas</span> &amp; <span class="js-partner-name">Mariana</span> • 4 Anos
+        </p>
+        <p class="text-xs text-muted">Feito especialmente para o nosso dia • 27/12/2026</p>
+    </footer>
+
+    <!-- ==================== MODAL LIGHTBOX DA GALERIA ==================== -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="relative max-w-xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-roseSoft/40">
+            <button id="close-photo-modal" type="button" aria-label="Fechar foto" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-wineDark flex items-center justify-center shadow-md hover:bg-blush transition-colors cursor-pointer">
+                ✕
+            </button>
+            <img id="modal-photo-img" src="" alt="Foto ampliada" class="w-full max-h-[65vh] object-cover bg-blush">
+            <div class="p-6">
+                <p id="modal-photo-date" class="text-xs uppercase tracking-widest text-wine font-semibold mb-1"></p>
+                <h3 id="modal-photo-title" class="font-serif text-xl text-wineDark mb-2"></h3>
+                <p id="modal-photo-caption" class="text-sm text-muted leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BOTÃO E PAINEL DE PERSONALIZAÇÃO DO ESBOÇO ==================== -->
+    <!-- Permite que você teste o site com os nomes e textos reais de vocês agora mesmo -->
+    <button id="open-editor-btn" type="button" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-xl hover:bg-wineDark transition-all active:scale-95 cursor-pointer">
+        <span>✏️</span>
+        <span>Personalizar esboço</span>
+    </button>
+
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-ink/60 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true">
+        <div class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="font-serif text-2xl text-wineDark">Personalizar Esboço</h3>
+                    <p class="text-xs text-muted">Teste como o site fica com os dados de vocês.</p>
+                </div>
+                <button id="close-editor-btn" type="button" class="w-9 h-9 rounded-full bg-blush text-wineDark flex items-center justify-center hover:bg-roseSoft transition-colors cursor-pointer">✕</button>
+            </div>
+
+            <form id="customize-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-sender" class="block text-xs font-semibold text-wineDark mb-1">Seu nome</label>
+                        <input id="input-sender" type="text" value="Lucas" class="w-full px-3.5 py-2.5 rounded-xl border border-roseSoft bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-wine">
+                    </div>
+                    <div>
+                        <label for="input-partner" class="block text-xs font-semibold text-wineDark mb-1">Nome dela</label>
+                        <input id="input-partner" type="text" value="Mariana" class="w-full px-3.5 py-2.5 rounded-xl border border-roseSoft bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-wine">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-date" class="block text-xs font-semibold text-wineDark mb-1">Data de início do namoro</label>
+                    <input id="input-date" type="date" value="2022-12-27" class="w-full px-3.5 py-2.5 rounded-xl border border-roseSoft bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-wine">
+                </div>
+
+                <div>
+                    <label for="input-letter" class="block text-xs font-semibold text-wineDark mb-1">Texto da carta</label>
+                    <textarea id="input-letter" rows="5" class="w-full px-3.5 py-2.5 rounded-xl border border-roseSoft bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-wine leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-3 rounded-full bg-wine text-white font-medium text-sm hover:bg-wineDark transition-colors cursor-pointer">
+                        Aplicar no esboço
+                    </button>
+                    <button id="hide-editor-preview-btn" type="button" class="px-5 py-3 rounded-full bg-blush text-wineDark font-medium text-sm hover:bg-roseSoft/80 transition-colors cursor-pointer">
+                        Ver sem botão editar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST PERSONALIZADA (SEM ALERT) ==================== -->
+    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div id="toast-message" class="px-5 py-3 rounded-full bg-wineDark text-white text-sm font-medium shadow-xl whitespace-nowrap">
+            Mensagem
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+             * 1. ESTADO E CONTEÚDO EDITÁVEL DO SITE
+             * ------------------------------------------------------------------ */
+            const appState = {
+                senderName: 'Lucas',
+                partnerName: 'Mariana',
+                startDate: '2022-12-27', // 4 anos completados em 27/12/2026
+                currentReasonIndex: 0,
+                quizIndex: 0,
+                quizScore: 0,
+                quizAnswered: false,
+                musicPlaying: false,
+                letterOpen: false
+            };
+
+            // Fotos de exemplo para a galeria estilo Polaroid
+            const galleryPhotos = [
+                {
+                    title: 'Nosso Primeiro Passeio',
+                    date: 'Dezembro • 2022',
+                    caption: 'Aquele dia em que o tempo passou voando e a gente não queria se despedir.',
+                    url: 'https://placehold.co/600x600/F7E7EB/7A1C38?text=Foto+01+%E2%99%A5',
+                    tilt: '-rotate-1'
+                },
+                {
+                    title: 'Risada Garantida',
+                    date: 'Julho • 2023',
+                    caption: 'Uma das minhas fotos favoritas suas — esse sorriso ilumina tudo ao redor.',
+                    url: 'https://placehold.co/600x600/F2DCE2/7A1C38?text=Foto+02+%E2%99%A5',
+                    tilt: 'rotate-1'
+                },
+                {
+                    title: 'Viagem Inesquecível',
+                    date: 'Janeiro • 2024',
+                    caption: 'Qualquer destino fica perfeito quando a minha companhia é você.',
+                    url: 'https://placehold.co/600x600/EDD1D9/7A1C38?text=Foto+03+%E2%99%A5',
+                    tilt: '-rotate-1'
+                },
+                {
+                    title: 'Nosso Cantinho de Paz',
+                    date: 'Setembro • 2024',
+                    caption: 'Comida boa, conversa sem fim e a sensação de estar em casa.',
+                    url: 'https://placehold.co/600x600/E8C5CE/571126?text=Foto+04+%E2%99%A5',
+                    tilt: 'rotate-1'
+                },
+                {
+                    title: 'Comemorando a Vida',
+                    date: 'Maio • 2025',
+                    caption: 'Cada conquista minha tem um pedaço gigante do seu apoio e carinho.',
+                    url: 'https://placehold.co/600x600/F7E7EB/7A1C38?text=Foto+05+%E2%99%A5',
+                    tilt: '-rotate-1'
+                },
+                {
+                    title: 'Rumo aos 4 Anos',
+                    date: 'Dezembro • 2026',
+                    caption: 'Quatro anos depois e eu continuo me apaixonando por você todos os dias.',
+                    url: 'https://placehold.co/600x600/F2DCE2/571126?text=Foto+06+%E2%99%A5',
+                    tilt: 'rotate-1'
+                }
+            ];
+
+            // Lista de motivos românticos para o sorteador
+            const loveReasons = [
+                'Porque o seu sorriso tem o poder de transformar qualquer dia comum no meu dia favorito.',
+                'Pelo jeito carinhoso como você cuida das pessoas que ama.',
+                'Porque até o silêncio ao seu lado é leve, confortável e cheio de paz.',
+                'Pelas nossas piadas internas que só a gente entende e faz a gente rir até doer a barriga.',
+                'Porque o seu abraço é o lugar mais seguro do mundo para mim.',
+                'Pela forma como você me apoia nos meus sonhos e celebra cada pequena vitória comigo.',
+                'Porque você me inspira a ser um homem melhor, mais paciente e mais feliz.',
+                'Pelo brilho no seu olhar quando você fala sobre algo que gosta muito.',
+                'Porque depois de 4 anos, eu ainda fico ansioso só de saber que vou te ver.',
+                'Pela parceria de verdade nos dias bons e, principalmente, nos dias difíceis.',
+                'Porque todos os planos que eu faço para o futuro têm você do meu lado.',
+                'Simplesmente porque você é você — única, incrível e o amor da minha vida.'
+            ];
+
+            // Mini Quiz (você pode personalizar facilmente com memórias reais de vocês)
+            const quizQuestions = [
+                {
+                    question: 'Qual é o melhor superpoder do nosso relacionamento nestes 4 anos?',
+                    options: [
+                        'Rir até das coisas mais bobas juntos',
+                        'Virar porto seguro um do outro em segundos',
+                        'Transformar qualquer lugar simples no melhor rolê',
+                        'Todas as alternativas acima (somos imbatíveis!)'
+                    ],
+                    correctIndex: 3,
+                    feedbackCorrect: 'Acertou em cheio! Nossa química é a mistura de tudo isso ❤️',
+                    feedbackAlt: 'Quase! Isso também é verdade, mas a resposta completa é que temos tudo isso juntos ❤️'
+                },
+                {
+                    question: 'O que eu mais gosto de fazer quando estamos juntos no fim de semana?',
+                    options: [
+                        'Maratonar séries ou filmes agarradinhos',
+                        'Sair para comer algo bem gostoso',
+                        'Conversar por horas sem olhar o relógio',
+                        'Qualquer coisa, desde que seja com você'
+                    ],
+                    correctIndex: 3,
+                    feedbackCorrect: 'Exatamente! A melhor programação sempre é estar ao seu lado.',
+                    feedbackAlt: 'Eu amo isso também, mas o segredo é que qualquer plano com você fica perfeito!'
+                },
+                {
+                    question: 'Daqui a mais 4, 10 ou 50 anos, o que nunca vai mudar?',
+                    options: [
+                        'Eu continuando apaixonado pelo seu sorriso',
+                        'A gente comemorando cada ano com ainda mais amor',
+                        'Você sendo a minha pessoa favorita no mundo',
+                        'Tudo isso para sempre ✨'
+                    ],
+                    correctIndex: 3,
+                    feedbackCorrect: '100% verdade! Que venham infinitos anos juntos, meu amor ❤️',
+                    feedbackAlt: 'Com certeza isso vai continuar — e todas as outras opções também! ❤️'
+                }
+            ];
+
+            /* ------------------------------------------------------------------
+             * 2. FUNÇÕES AUXILIARES (TOAST E CHUVA DE CORAÇÕES)
+             * ------------------------------------------------------------------ */
+            let toastTimer = null;
+            function showToast(message) {
+                const box = document.getElementById('toast-box');
+                const text = document.getElementById('toast-message');
+                if (!box || !text) return;
+
+                text.textContent = message;
+                box.classList.remove('opacity-0', 'translate-y-4');
+                box.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('opacity-0', 'translate-y-4');
+                    box.classList.remove('opacity-100', 'translate-y-0');
+                }, 3200);
+            }
+
+            // Cria corações flutuantes sutis na tela de abertura
+            function createIntroPetals() {
+                const container = document.getElementById('intro-petals');
+                if (!container) return;
+
+                for (let i = 0; i < 14; i++) {
+                    const el = document.createElement('span');
+                    el.textContent = i % 2 === 0 ? '♥' : '✿';
+                    el.className = 'absolute text-wine/20 animate-petalFall select-none';
+                    el.style.left = Math.random() * 100 + '%';
+                    el.style.fontSize = (12 + Math.random() * 16) + 'px';
+                    el.style.animationDelay = (Math.random() * 10) + 's';
+                    el.style.animationDuration = (10 + Math.random() * 8) + 's';
+                    container.appendChild(el);
+                }
+            }
+
+            // Efeito visual ao clicar em "Enviar abraço virtual"
+            function launchHeartBurst() {
+                for (let i = 0; i < 16; i++) {
+                    const heart = document.createElement('span');
+                    heart.textContent = ['❤️', '💖', '✨', '🥰'][i % 4];
+                    heart.className = 'fixed z-50 pointer-events-none text-2xl transition-all duration-1000 ease-out';
+                    heart.style.left = (20 + Math.random() * 60) + 'vw';
+                    heart.style.bottom = '15vh';
+                    heart.style.opacity = '1';
+                    document.body.appendChild(heart);
+
+                    requestAnimationFrame(() => {
+                        heart.style.transform = `translateY(-${180 + Math.random() * 260}px) translateX(${(Math.random() - 0.5) * 140}px) scale(${0.9 + Math.random() * 0.7})`;
+                        heart.style.opacity = '0';
+                    });
+
+                    setTimeout(() => heart.remove(), 1100);
+                }
+            }
+
+            /* ------------------------------------------------------------------
+             * 3. MÚSICA AMBIENTE ROMÂNTICA VIA TONE.JS (100% GERADA NO NAVEGADOR)
+             * ------------------------------------------------------------------ */
+            let musicSynth = null;
+            let musicSequence = null;
+
+            function initAndToggleMusic(forcePlay = false) {
+                const label = document.getElementById('music-label');
+                try {
+                    if (typeof Tone === 'undefined') {
+                        showToast('Áudio indisponível neste navegador.');
+                        return;
+                    }
+
+                    if (appState.musicPlaying && !forcePlay) {
+                        Tone.Transport.pause();
+                        appState.musicPlaying = false;
+                        if (label) label.textContent = 'Tocar melodia';
+                        return;
+                    }
+
+                    Tone.start().then(() => {
+                        if (!musicSynth) {
+                            // Piano/caixinha de música suave com reverberação delicada
+                            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+                            musicSynth = new Tone.PolySynth(Tone.Synth, {
+                                oscillator: { type: 'sine' },
+                                envelope: { attack: 0.08, decay: 0.4, sustain: 0.25, release: 1.8 }
+                            }).connect(reverb);
+                            musicSynth.volume.value = -14;
+
+                            // Progressão romântica suave (C - G - Am - F arpejada)
+                            const notes = [
+                                'C4', 'E4', 'G4', 'B4',
+                                'G3', 'B3', 'D4', 'G4',
+                                'A3', 'C4', 'E4', 'A4',
+                                'F3', 'A3', 'C4', 'G4'
+                            ];
+
+                            musicSequence = new Tone.Sequence((time, note) => {
+                                musicSynth.triggerAttackRelease(note, '2n', time);
+                            }, notes, '2n');
+
+                            Tone.Transport.bpm.value = 74;
+                            musicSequence.start(0);
+                        }
+
+                        Tone.Transport.start();
+                        appState.musicPlaying = true;
+                        if (label) label.textContent = 'Pausar melodia';
+                    }).catch(() => {
+                        showToast('Toque novamente para ativar a melodia.');
+                    });
+                } catch (err) {
+                    console.error('Erro no áudio:', err);
+                }
+            }
+
+            /* ------------------------------------------------------------------
+             * 4. CONTADOR EM TEMPO REAL (EXATO PARA ANOS, MESES, DIAS, HORAS...)
+             * ------------------------------------------------------------------ */
+            function updateRelationshipCounter() {
+                try {
+                    const parts = appState.startDate.split('-').map(Number);
+                    const start = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0);
+                    const now = new Date();
+
+                    if (isNaN(start.getTime())) return;
+
+                    let diffMs = now.getTime() - start.getTime();
+                    if (diffMs < 0) diffMs = 0;
+
+                    // Cálculo calendárico preciso de anos, meses e dias
+                    let years = now.getFullYear() - start.getFullYear();
+                    let months = now.getMonth() - start.getMonth();
+                    let days = now.getDate() - start.getDate();
+
+                    if (days < 0) {
+                        months -= 1;
+                        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                        days += prevMonthDays;
+                    }
+                    if (months < 0) {
+                        years -= 1;
+                        months += 12;
+                    }
+                    if (years < 0) {
+                        years = 0; months = 0; days = 0;
+                    }
+
+                    const hours = now.getHours();
+                    const minutes = now.getMinutes();
+                    const seconds = now.getSeconds();
+                    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+                    document.getElementById('count-years').textContent = years;
+                    document.getElementById('count-months').textContent = months;
+                    document.getElementById('count-days').textContent = days;
+                    document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+                    document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+                    document.getElementById('total-days-count').textContent = totalDays.toLocaleString('pt-BR');
+
+                    // Mensagem especial para véspera ou dia exato do aniversário de 4 anos
+                    const statusEl = document.getElementById('anniversary-status-msg');
+                    if (now.getMonth() === start.getMonth() && now.getDate() === start.getDate()) {
+                        statusEl.textContent = `🎉 Hoje celebramos oficialmente nossos ${years} anos juntos!`;
+                    } else if (years === 3 && months === 11 && days >= 29) {
+                        statusEl.textContent = '✨ Contagem regressiva para completarmos oficialmente 4 anos amanhã!';
+                    } else {
+                        const formattedStart = start.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+                        statusEl.textContent = `Contando cada instante desde ${formattedStart}.`;
+                    }
+                } catch (err) {
+                    console.error('Erro no contador:', err);
+                }
+            }
+
+            /* ------------------------------------------------------------------
+             * 5. GALERIA POLAROID + LIGHTBOX
+             * ------------------------------------------------------------------ */
+            function renderGallery() {
+                const grid = document.getElementById('gallery-grid');
+                if (!grid) return;
+
+                grid.innerHTML = '';
+                galleryPhotos.forEach((photo, idx) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = `group text-left bg-cream p-3 pb-5 rounded-2xl border border-roseSoft/70 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer ${photo.tilt} hover:rotate-0`;
+                    card.innerHTML = `
+                        <div class="aspect-square w-full overflow-hidden rounded-xl bg-blush mb-3.5">
+                            <img src="${photo.url}" alt="${photo.title}" onerror="this.onerror=null; this.src='https://placehold.co/600x600/F7E7EB/7A1C38?text=Nossa+Memoria';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <p class="text-[11px] uppercase tracking-wider text-wine font-semibold">${photo.date}</p>
+                        <h3 class="font-serif text-lg text-wineDark mt-0.5">${photo.title}</h3>
+                        <p class="text-xs text-muted mt-1 line-clamp-2">${photo.caption}</p>
+                    `;
+                    card.addEventListener('click', () => openPhotoModal(idx));
+                    grid.appendChild(card);
+                });
+            }
+
+            function openPhotoModal(index) {
+                const photo = galleryPhotos[index];
+                const modal = document.getElementById('photo-modal');
+                if (!photo || !modal) return;
+
+                document.getElementById('modal-photo-img').src = photo.url;
+                document.getElementById('modal-photo-date').textContent = photo.date;
+                document.getElementById('modal-photo-title').textContent = photo.title;
+                document.getElementById('modal-photo-caption').textContent = photo.caption;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closePhotoModal() {
+                const modal = document.getElementById('photo-modal');
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            /* ------------------------------------------------------------------
+             * 6. POTE DE MOTIVOS INTERATIVO
+             * ------------------------------------------------------------------ */
+            function showNextReason() {
+                const textEl = document.getElementById('reason-text');
+                const numEl = document.getElementById('reason-number');
+                const counterEl = document.getElementById('reason-counter');
+                if (!textEl) return;
+
+                appState.currentReasonIndex = (appState.currentReasonIndex + 1) % loveReasons.length;
+                const num = appState.currentReasonIndex + 1;
+
+                textEl.classList.add('opacity-0');
+                setTimeout(() => {
+                    numEl.textContent = '#' + String(num).padStart(2, '0');
+                    textEl.textContent = `"${loveReasons[appState.currentReasonIndex]}"`;
+                    counterEl.textContent = `Motivo ${num} de ${loveReasons.length}`;
+                    textEl.classList.remove('opacity-0');
+                }, 200);
+            }
+
+            /* ------------------------------------------------------------------
+             * 7. MINI QUIZ INTERATIVO
+             * ------------------------------------------------------------------ */
+            function renderQuizQuestion() {
+                const q = quizQuestions[appState.quizIndex];
+                const qEl = document.getElementById('quiz-question');
+                const optionsEl = document.getElementById('quiz-options');
+                const feedbackEl = document.getElementById('quiz-feedback');
+                const nextWrap = document.getElementById('quiz-next-wrap');
+                const progressText = document.getElementById('quiz-progress-text');
+                const progressBar = document.getElementById('quiz-progress-bar');
+                const scoreBadge = document.getElementById('quiz-score-badge');
+
+                appState.quizAnswered = false;
+                feedbackEl.classList.add('hidden');
+                nextWrap.classList.add('hidden');
+
+                // Tela final do Quiz
+                if (!q) {
+                    progressText.textContent = 'Quiz concluído!';
+                    progressBar.style.width = '100%';
+                    scoreBadge.textContent = `${appState.quizScore}/${quizQuestions.length} acertos`;
+                    qEl.textContent = 'Você ganhou o prêmio máximo: mais um milhão de abraços e beijos meus! 🎁❤️';
+                    optionsEl.innerHTML = `
+                        <div class="p-5 rounded-2xl bg-blush/60 text-wineDark text-sm leading-relaxed mb-4">
+                            Obrigado por jogar! Agora role um pouquinho mais para baixo para abrir a carta especial que escrevi para os nossos 4 anos.
+                        </div>
+                        <button id="restart-quiz-btn" type="button" class="px-6 py-3 rounded-full bg-cream border border-roseSoft text-wineDark text-sm font-medium hover:bg-blush transition-colors cursor-pointer">
+                            Jogar novamente
+                        </button>
+                    `;
+                    document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+                        appState.quizIndex = 0;
+                        appState.quizScore = 0;
+                        renderQuizQuestion();
+                    });
+                    return;
+                }
+
+                progressText.textContent = `Pergunta ${appState.quizIndex + 1} de ${quizQuestions.length}`;
+                progressBar.style.width = `${((appState.quizIndex + 1) / quizQuestions.length) * 100}%`;
+                scoreBadge.textContent = `${appState.quizScore} ${appState.quizScore === 1 ? 'acerto' : 'acertos'}`;
+                qEl.textContent = q.question;
+
+                optionsEl.innerHTML = '';
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full text-left px-5 py-3.5 rounded-2xl border border-roseSoft/80 bg-cream/60 hover:bg-blush/80 text-sm sm:text-base text-ink transition-all active:scale-[0.99] cursor-pointer';
+                    btn.textContent = optText;
+                    btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+                    optionsEl.appendChild(btn);
+                });
+            }
+
+            function handleQuizAnswer(selectedIndex, clickedBtn) {
+                if (appState.quizAnswered) return;
+                appState.quizAnswered = true;
+
+                const q = quizQuestions[appState.quizIndex];
+                const feedbackEl = document.getElementById('quiz-feedback');
+                const nextWrap = document.getElementById('quiz-next-wrap');
+                const nextBtn = document.getElementById('quiz-next-btn');
+                const allButtons = document.querySelectorAll('#quiz-options button');
+
+                allButtons.forEach((b, i) => {
+                    b.disabled = true;
+                    b.classList.add('cursor-default');
+                    if (i === q.correctIndex) {
+                        b.classList.remove('bg-cream/60', 'border-roseSoft/80');
+                        b.classList.add('bg-wine', 'text-white', 'border-wine', 'font-medium');
+                    } else if (i === selectedIndex) {
+                        b.classList.remove('bg-cream/60');
+                        b.classList.add('bg-blush', 'border-wine/50');
+                    } else {
+                        b.classList.add('opacity-50');
+                    }
+                });
+
+                if (selectedIndex === q.correctIndex) {
+                    appState.quizScore += 1;
+                    feedbackEl.className = 'mt-6 p-4 rounded-2xl bg-blush/80 text-wineDark text-sm font-medium';
+                    feedbackEl.textContent = q.feedbackCorrect;
+                } else {
+                    feedbackEl.className = 'mt-6 p-4 rounded-2xl bg-cream border border-roseSoft text-wineDark text-sm';
+                    feedbackEl.textContent = q.feedbackAlt;
+                }
+
+                document.getElementById('quiz-score-badge').textContent = `${appState.quizScore} ${appState.quizScore === 1 ? 'acerto' : 'acertos'}`;
+                feedbackEl.classList.remove('hidden');
+                nextBtn.textContent = appState.quizIndex === quizQuestions.length - 1 ? 'Ver resultado ❤️' : 'Próxima pergunta →';
+                nextWrap.classList.remove('hidden');
+            }
+
+            /* ------------------------------------------------------------------
+             * 8. PERSONALIZAÇÃO AO VIVO DO ESBOÇO
+             * ------------------------------------------------------------------ */
+            function applyPersonalization() {
+                document.querySelectorAll('.js-sender-name').forEach(el => {
+                    el.textContent = appState.senderName;
+                });
+                document.querySelectorAll('.js-partner-name').forEach(el => {
+                    el.textContent = appState.partnerName;
+                });
+
+                // Atualiza selo de data no Hero
+                const parts = appState.startDate.split('-').map(Number);
+                if (parts.length === 3) {
+                    const start = new Date(parts[0], parts[1] - 1, parts[2]);
+                    const fourYears = new Date(parts[0] + 4, parts[1] - 1, parts[2]);
+                    const fmt = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+                    document.getElementById('hero-date-badge').textContent = `${fmt(start)} — ${fmt(fourYears)}`;
+                }
+
+                updateRelationshipCounter();
+            }
+
+            /* ------------------------------------------------------------------
+             * 9. INICIALIZAÇÃO E EVENTOS
+             * ------------------------------------------------------------------ */
+            window.addEventListener('DOMContentLoaded', () => {
+                createIntroPetals();
+                renderGallery();
+                renderQuizQuestion();
+                applyPersonalization();
+                setInterval(updateRelationshipCounter, 1000);
+
+                // Preenche o campo da carta no editor com o texto padrão
+                const letterContentEl = document.getElementById('letter-body-content');
+                const inputLetterEl = document.getElementById('input-letter');
+                if (letterContentEl && inputLetterEl) {
+                    inputLetterEl.value = letterContentEl.textContent.trim();
+                }
+
+                // Abrir experiência inicial (Envelope)
+                document.getElementById('open-experience-btn').addEventListener('click', () => {
+                    const overlay = document.getElementById('intro-overlay');
+                    overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+                    setTimeout(() => overlay.classList.add('hidden'), 900);
+                    // Tenta iniciar a melodia suave no clique do usuário
+                    initAndToggleMusic(true);
+                });
+
+                // Toggle da música na barra superior
+                document.getElementById('music-toggle-btn').addEventListener('click', () => {
+                    initAndToggleMusic(false);
+                });
+
+                // Botão do Pote de Motivos
+                document.getElementById('next-reason-btn').addEventListener('click', showNextReason);
+
+                // Próxima pergunta do Quiz
+                document.getElementById('quiz-next-btn').addEventListener('click', () => {
+                    appState.quizIndex += 1;
+                    renderQuizQuestion();
+                });
+
+                // Abrir / Fechar Carta
+                function toggleLetter() {
+                    appState.letterOpen = !appState.letterOpen;
+                    const closedView = document.getElementById('letter-closed-view');
+                    const openView = document.getElementById('letter-open-view');
+                    const headerBtn = document.getElementById('toggle-letter-btn');
+
+                    if (appState.letterOpen) {
+                        closedView.classList.add('hidden');
+                        openView.classList.remove('hidden');
+                        headerBtn.textContent = 'Fechar carta';
+                    } else {
+                        openView.classList.add('hidden');
+                        closedView.classList.remove('hidden');
+                        headerBtn.textContent = 'Abrir carta';
+                    }
+                }
+                document.getElementById('open-letter-main-btn').addEventListener('click', toggleLetter);
+                document.getElementById('toggle-letter-btn').addEventListener('click', toggleLetter);
+
+                // Abraço virtual na carta
+                document.getElementById('send-love-btn').addEventListener('click', () => {
+                    launchHeartBurst();
+                    showToast(`Abraço enviado com muito amor para ${appState.partnerName}! ❤️`);
+                });
+
+                // Lightbox da Galeria
+                document.getElementById('close-photo-modal').addEventListener('click', closePhotoModal);
+                document.getElementById('photo-modal').addEventListener('click', (e) => {
+                    if (e.target.id === 'photo-modal') closePhotoModal();
+                });
+
+                // Modal de Personalização do Esboço
+                const editorModal = document.getElementById('editor-modal');
+                const openEditorBtn = document.getElementById('open-editor-btn');
+
+                openEditorBtn.addEventListener('click', () => {
+                    editorModal.classList.remove('hidden');
+                    editorModal.classList.add('flex');
+                });
+
+                document.getElementById('close-editor-btn').addEventListener('click', () => {
+                    editorModal.classList.add('hidden');
+                    editorModal.classList.remove('flex');
+                });
+
+                editorModal.addEventListener('click', (e) => {
+                    if (e.target.id === 'editor-modal') {
+                        editorModal.classList.add('hidden');
+                        editorModal.classList.remove('flex');
+                    }
+                });
+
+                // Aplicar alterações do formulário de personalização
+                document.getElementById('customize-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const senderVal = document.getElementById('input-sender').value.trim();
+                    const partnerVal = document.getElementById('input-partner').value.trim();
+                    const dateVal = document.getElementById('input-date').value;
+                    const letterVal = document.getElementById('input-letter').value.trim();
+
+                    if (senderVal) appState.senderName = senderVal;
+                    if (partnerVal) appState.partnerName = partnerVal;
+                    if (dateVal) appState.startDate = dateVal;
+                    if (letterVal) document.getElementById('letter-body-content').textContent = letterVal;
+
+                    applyPersonalization();
+                    editorModal.classList.add('hidden');
+                    editorModal.classList.remove('flex');
+                    showToast('Esboço atualizado com os dados de vocês! ✨');
+                });
+
+                // Ocultar o botão de edição para visualizar exatamente como ela verá
+                document.getElementById('hide-editor-preview-btn').addEventListener('click', () => {
+                    editorModal.classList.add('hidden');
+                    editorModal.classList.remove('flex');
+                    openEditorBtn.classList.add('hidden');
+                    showToast('Modo visualização final ativado! (Recarregue para editar)');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
